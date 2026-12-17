@@ -54,7 +54,7 @@
 .about-photo {
   aspect-ratio: 16 / 9 !important;
   border-radius: 1.75rem;
-  box-shadow: 0 30px 60px -30px rgba(23, 35, 59, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 13, 0.45);
 }
 .about-photo img {
   transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
@@ -148,7 +148,7 @@
   border-radius: 1.75rem;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 30px 60px -30px rgba(23, 35, 59, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 13, 0.45);
 }
 .mv-back {
   transform: rotateY(180deg);
@@ -291,7 +291,7 @@
 }
 .sv-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 30px 60px -30px rgba(23, 35, 59, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 13, 0.45);
 }
 .sv-img {
   aspect-ratio: 4 / 3;
@@ -412,7 +412,7 @@
   overflow: hidden;
   border-radius: 1.75rem;
   aspect-ratio: 4 / 3;
-  box-shadow: 0 30px 60px -30px rgba(23, 35, 59, 0.45);
+  box-shadow: 0 30px 60px -30px rgba(36, 16, 13, 0.45);
 }
 .ph-media img {
   width: 100%;
@@ -774,7 +774,7 @@
 .sv-card {
   position: relative;
   aspect-ratio: 3 / 4;
-  background: #0f1829;
+  background: #2a0705;
   border: 0;
   color: #fff;
 }
@@ -1380,11 +1380,11 @@ html[data-nav-tone="footer"] .ab-nav {
 .pill-nav { display: none; }
 @media (min-width: 1024px) {
   .pill-nav { display: block; position: fixed; top: clamp(1.6rem, 3.6vh, 2.35rem); left: 50%; translate: -50% 0; z-index: 55; }
-  .pill-nav-list { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0.35rem; border-radius: 999px; background: #ffffff; border: 1px solid rgba(23, 35, 59, 0.14); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 18px 40px -24px rgba(23, 35, 59, 0.45); }
-  .pill-nav-link { position: relative; display: block; padding: 0.7rem 1.15rem; border-radius: 999px; font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: #17233b; white-space: nowrap; transition: color 0.3s; }
+  .pill-nav-list { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0.35rem; border-radius: 999px; background: #ffffff; border: 1px solid rgba(36, 16, 13, 0.14); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 18px 40px -24px rgba(36, 16, 13, 0.45); }
+  .pill-nav-link { position: relative; display: block; padding: 0.7rem 1.15rem; border-radius: 999px; font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: #24100d; white-space: nowrap; transition: color 0.3s; }
   .pill-nav-text { position: relative; z-index: 1; }
-  .pill-nav-highlight { position: absolute; inset: 0; border-radius: 999px; background: #5e1409; }
-  .pill-nav-link.is-lit { color: #f3f3ec; }
+  .pill-nav-highlight { position: absolute; inset: 0; border-radius: 999px; background: #6b150f; }
+  .pill-nav-link.is-lit { color: #fffaf4; }
   /* Enquire + menu stay hidden while the pill nav is showing at the top */
   .ab-nav-actions { transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
   .ab-nav-actions[data-top="true"] { opacity: 0; transform: translateY(-12px); pointer-events: none; }
@@ -1410,7 +1410,7 @@ html[data-nav-tone="footer"] .ab-nav {
   text-wrap: balance;
 }
 .about-statement-em {
-  color: #5e1409;
+  color: #6b150f;
   font-style: italic;
 }
 .about-stat {
@@ -1436,7 +1436,7 @@ html[data-nav-tone="footer"] .ab-nav {
   font-family: var(--font-heading);
   font-size: clamp(3.75rem, 2.5rem + 5vw, 7rem);
   line-height: 0.9;
-  color: #5e1409;
+  color: #6b150f;
   font-variant-numeric: tabular-nums;
 }
 .about-stat-script {
@@ -1553,3 +1553,8 @@ html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !importa
 .sf-social.sf-legal { flex-wrap: wrap; }
 .sf-social.sf-legal a { width: auto; height: auto; padding: 0.6rem 1.1rem; font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
 .mp-social a.mp-wa { width: auto; height: auto; padding: 0.7rem 1.2rem; border-radius: 999px; font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; }
+
+/* The Legacey: gold accents on the deep-maroon surfaces (as on thelegacey.com) */
+.ip-section-deep .ip-label, .ip-section-deep .ip-label-light, .sf .sf-h, .mp-root .mp-h, .sf .sf-tag { color: var(--gold-light); }
+.sf .sf-btn, .mp-cta { border-color: var(--gold); }
+.sf .sf-word { color: var(--gold); }
