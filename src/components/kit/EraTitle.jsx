@@ -48,9 +48,9 @@ export function EraTitle({
     },
   });
   const scriptWipe = {
-    hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
+    hidden: { clipPath: "inset(-30% 100% -30% -40%)" },
     show: {
-      clipPath: "inset(-20% 0% -20% 0%)",
+      clipPath: "inset(-30% -40% -30% -40%)",
       transition: {
         duration: 1.2,
         ease: [0.75, 0, 0.25, 1],

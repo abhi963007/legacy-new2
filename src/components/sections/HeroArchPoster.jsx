@@ -246,10 +246,10 @@ const HeroArchPoster = ({
                 {script && (
                   <motion.p
                     initial={{
-                      clipPath: `inset(-30% 100% -30% 0%)`,
+                      clipPath: `inset(-30% 100% -30% -40%)`,
                     }}
                     animate={{
-                      clipPath: `inset(-30% 0% -30% 0%)`,
+                      clipPath: `inset(-30% -40% -30% -40%)`,
                     }}
                     transition={{
                       duration: 0.8,
@@ -482,11 +482,11 @@ const HeroArchPoster = ({
                       reduceMotion
                         ? false
                         : {
-                            clipPath: `inset(-20% 100% -20% 0%)`,
+                            clipPath: `inset(-30% 100% -30% -40%)`,
                           }
                     }
                     animate={{
-                      clipPath: `inset(-20% 0% -20% 0%)`,
+                      clipPath: `inset(-30% -40% -30% -40%)`,
                     }}
                     transition={{
                       duration: 0.9,
