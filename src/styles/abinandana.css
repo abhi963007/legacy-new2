@@ -1458,12 +1458,12 @@ html[data-nav-tone="footer"] .ab-nav {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 2.85rem;
-  height: 2.85rem;
+  width: 3.4rem;
+  height: 3.4rem;
   translate: -50% -50%;
 }
 @media (max-width: 640px) {
-  .ab-logo-mark { width: 2.5rem; height: 2.5rem; }
+  .ab-logo-mark { width: 2.9rem; height: 2.9rem; }
 }
 
 /* footer intro: big logo above the tagline; Enquire button sits level with the bottom of the Contact column */
@@ -1558,3 +1558,5 @@ html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !importa
 .ip-section-deep .ip-label, .ip-section-deep .ip-label-light, .sf .sf-h, .mp-root .mp-h, .sf .sf-tag { color: var(--gold-light); }
 .sf .sf-btn, .mp-cta { border-color: var(--gold); }
 .sf .sf-word { color: var(--gold); }
+
+.mp-brand-logo { display: block; height: clamp(3.2rem, 7vh, 4.5rem); width: auto; }

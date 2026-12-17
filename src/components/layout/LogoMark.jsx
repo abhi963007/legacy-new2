@@ -1,36 +1,27 @@
 import { motion, useReducedMotion } from "motion/react";
-import { LOGO_PATHS } from "./logoPaths";
 
 const EASE_OUT = [0.25, 1, 0.5, 1];
 
 /**
- * The Legacey logo symbol in currentColor.
- * The eight petals fade and scale in one after another on load, and the whole
- * mark turns a quarter-turn when hovered.
+ * The Legacey "L" monogram (towers rising inside the letter).
+ * tone="white" is used in the navbar (it sits over photos with a blend mode);
+ * tone="gold" on dark maroon surfaces such as the footer.
  */
-export default function LogoMark({ className, delay = 0 }) {
+export default function LogoMark({ className, delay = 0, tone = "white" }) {
   const reduce = useReducedMotion();
   return (
-    <motion.svg
-      viewBox="0 0 40 40"
-      fill="none"
+    <motion.img
+      src={tone === "gold" ? "/brand/logo-mark-gold.png" : "/brand/logo-mark-white.png"}
+      alt=""
       aria-hidden="true"
+      width={505}
+      height={537}
       className={className}
-      style={{ overflow: "visible" }}
-      whileHover={reduce ? undefined : { rotate: 45 }}
-      transition={{ duration: 0.8, ease: EASE_OUT }}
-    >
-      {LOGO_PATHS.map((d, i) => (
-        <motion.path
-          key={i}
-          d={d}
-          fill="currentColor"
-          initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: EASE_OUT, delay: delay + i * 0.08 }}
-          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}
-        />
-      ))}
-    </motion.svg>
+      style={{ objectFit: "contain" }}
+      initial={reduce ? false : { opacity: 0, y: 14, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={reduce ? undefined : { scale: 1.06 }}
+      transition={{ duration: 0.9, ease: EASE_OUT, delay }}
+    />
   );
 }

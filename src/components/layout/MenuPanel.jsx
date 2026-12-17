@@ -91,8 +91,8 @@ function MenuPanel({ items = [], cta, close, closeLabel, reduce, brand }) {
   return (
     <div className="mp-root">
       <div className="mp-top">
-        <a href="/" onClick={close} className="mp-brand">
-          {brand}
+        <a href="/" onClick={close} className="mp-brand" aria-label={brand}>
+          <img src="/brand/logo-full-white.png" alt={brand} className="mp-brand-logo" />
         </a>
         <button
           type="button"
