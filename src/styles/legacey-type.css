@@ -92,3 +92,11 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
 #gallery [class*="font-heading"] {
   text-shadow: 0 2px 24px rgba(36, 16, 13, 0.45), 0 1px 3px rgba(36, 16, 13, 0.35);
 }
+
+/* Reveal masks: Cormorant's descenders (y, g, p) are deeper than the old
+   display font's, so give the overflow masks room below the baseline. */
+.overflow-hidden:has(> :is(h1, h2, h3, h4)),
+:is(h1, h2, h3, h4) .overflow-hidden {
+  padding-bottom: 0.24em !important;
+  margin-bottom: -0.18em;
+}
