@@ -35,7 +35,7 @@ export default function ClubhouseCards({ clubhouses = [], intro = {} }) {
       <div className="chc-row">
         {order[0] && card(order[0], "l")}
         <motion.div className="chc-head" {...rise()}>
-          <p className="chc-label"><span aria-hidden="true" />{intro.label}<span aria-hidden="true" /></p>
+          {intro.label && <p className="chc-label"><span aria-hidden="true" />{intro.label}<span aria-hidden="true" /></p>}
           <h2 id="chc-title" className="chc-title">{intro.title}</h2>
           <p className="chc-script">{intro.script}</p>
           <p className="chc-sub">{intro.text}</p>

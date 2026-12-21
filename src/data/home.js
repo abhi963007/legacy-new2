@@ -124,7 +124,6 @@ export const AMENITIES = {
   title: `Amenities`,
   script: `for every age`,
   intro: {
-    label: `The Legacey`,
     title: `Clubhouses`,
     script: `at The Legacey`,
     text: `Two distinct clubhouses. A world of experiences.`,
