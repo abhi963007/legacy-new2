@@ -184,7 +184,7 @@ const GalleryWindowMerge = ({
               style={{
                 opacity: overlayOpacity,
               }}
-              className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
             />
             <div className="absolute inset-0 flex flex-col items-center justify-start px-[var(--gutter)] pt-[4svh] text-center text-white">
               <div className="overflow-hidden pb-[0.06em]">
@@ -256,7 +256,7 @@ const GalleryWindowMerge = ({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
         />
         <div className="absolute inset-0 flex items-start justify-center px-[var(--gutter)] pt-[6svh] text-center text-white">
           <motion.div

@@ -82,3 +82,13 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
   .loc-compact-list { grid-template-columns: 1fr; }
   .loc-compact-item + .loc-compact-item { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--gold) 25%, transparent); }
 }
+
+/* Gallery: the big "Legacey" word sits on bright sky — add a top shade and a soft shadow so it stays legible. */
+.gw-word-shade {
+  background-image:
+    linear-gradient(to bottom, rgba(36, 16, 13, 0.62) 0%, rgba(36, 16, 13, 0.28) 32%, transparent 55%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 35%, transparent 60%) !important;
+}
+#gallery [class*="font-heading"] {
+  text-shadow: 0 2px 24px rgba(36, 16, 13, 0.45), 0 1px 3px rgba(36, 16, 13, 0.35);
+}
