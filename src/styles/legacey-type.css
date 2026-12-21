@@ -97,6 +97,7 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
    display font's, so give the overflow masks room below the baseline. */
 .overflow-hidden:has(> :is(h1, h2, h3, h4)),
 :is(h1, h2, h3, h4) .overflow-hidden {
-  padding-bottom: 0.24em !important;
-  margin-bottom: -0.18em;
+  /* clip like the mask did, but leave space under the baseline for tails */
+  overflow: visible !important;
+  clip-path: inset(-0.2em -0.3em -0.5em -0.3em);
 }
