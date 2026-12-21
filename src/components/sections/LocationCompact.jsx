@@ -20,7 +20,7 @@ export default function LocationCompact({ label, title, text, items = [], mapUrl
         <motion.div className="loc-compact-head" {...rise()}>
           {label && <p className="loc-compact-label">{label}</p>}
           <h2 id="loc-compact-title" className="loc-compact-title">
-            {title}
+            {String(title).split(/(\*[^*]+\*)/).map((part, i) => /^\*.+\*$/.test(part) ? <em className="gold-em" key={i}>{part.replace(/\*/g, "")}</em> : part)}
           </h2>
           {text && <p className="loc-compact-text">{text}</p>}
         </motion.div>

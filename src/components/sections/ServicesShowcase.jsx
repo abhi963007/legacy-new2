@@ -1,3 +1,4 @@
+import { renderEm } from "../../lib/emText";
 import { motion } from "motion/react";
 const EASE = [0.25, 1, 0.5, 1];
 const inView = {
@@ -35,7 +36,7 @@ function RevealTitle({ text }) {
               },
             }}
           >
-            {w}
+            {renderEm(w)}
           </motion.span>
         </span>
       ))}

@@ -5,6 +5,8 @@ import { DrawOnScroll } from "./DrawOnScroll";
 import { useWordLines } from "../../hooks/useWordLines";
 
 const EASE = [0.25, 1, 0.5, 1];
+const isEm = (w) => /^\*.+\*[,.]?$/.test(w);
+const clean = (w) => w.replace(/\*/g, "");
 
 /**
  * Era-style heading: words rise line by line, then a handwritten script word
@@ -71,7 +73,7 @@ export function EraTitle({
       <motion.div className="relative" {...trigger}>
         {words.length > 0 && (
           <Tag
-            aria-label={text}
+            aria-label={clean(text)}
             className={cn(
               "text-[length:var(--text-h1)] [overflow-wrap:anywhere]",
               className,
@@ -88,7 +90,7 @@ export function EraTitle({
                     className="block"
                     variants={wordRise(wordLine[i] ?? 0)}
                   >
-                    {word}
+                    {isEm(word) ? <em className="gold-em">{clean(word)}</em> : word}
                   </motion.div>
                 </div>,
                 i < words.length - 1 ? " " : null,

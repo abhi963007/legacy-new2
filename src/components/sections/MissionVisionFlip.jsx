@@ -1,3 +1,4 @@
+import { renderEm, stripEm } from "../../lib/emText";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 const EASE = [0.25, 1, 0.5, 1];
@@ -100,11 +101,11 @@ function Row({ item, index }) {
 }
 function MissionVisionFlip({ label, title, items = [] }) {
   return (
-    <section aria-label={title || `Mission and vision`} className="mv-section">
+    <section aria-label={title ? stripEm(title) : `Mission and vision`} className="mv-section">
       <div className="mv-wrap">
         <header className="mv-head">
           {label ? <p className="mv-label">{label}</p> : null}
-          {title ? <h2 className="mv-title">{title}</h2> : null}
+          {title ? <h2 className="mv-title">{renderEm(title)}</h2> : null}
         </header>
         {items.map((it, i) => (
           <Row item={it} index={i} key={i} />

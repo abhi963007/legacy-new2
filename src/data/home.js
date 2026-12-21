@@ -17,7 +17,7 @@ export const HERO = {
 export const ABOUT = {
   title: `About The Legacey`,
   label: `About the project`,
-  placeTitle: `Manikonda's Biggest Gated Community`,
+  placeTitle: `Manikonda's Biggest *Gated* Community`,
   description: `Ananda Homes' crowning jewel — planned for timeless living, generous open space and lasting value.`,
   descriptionHighlight: `timeless living,`,
   // Key stats: each appears only here on the home page.
@@ -41,7 +41,7 @@ export const ABOUT = {
 
 export const MISSION_VISION = {
   label: `Why The Legacey?`,
-  title: `Located in the Heart of Manikonda`,
+  title: `Located in the Heart of *Manikonda*`,
   items: [
     {
       label: `Open, green living`,
@@ -62,7 +62,7 @@ export const MISSION_VISION = {
 
 export const SERVICES = {
   label: `Residences`,
-  title: `2, 2.5 & 3 BHK Residences`,
+  title: `2, 2.5 & 3 BHK *Residences*`,
   description: `Efficient layouts, bright living spaces and private balconies — from 1,295 to 2,150 sft.`,
   points: [`2 BHK`, `2.5 BHK`, `3 BHK`],
   items: [
@@ -95,7 +95,7 @@ export const SERVICES = {
 
 export const LOCATION = {
   label: `Location`,
-  title: `Everything Within Reach`,
+  title: `Everything Within *Reach*`,
   text: `Quick access to Hyderabad's business districts, schools and healthcare.`,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=17.3943112,78.3784479`,
   items: [
@@ -233,3 +233,5 @@ export const CTA = {
     href: `#footer`,
   },
 };
+
+export const BAND_ITEMS = [`2 BHK`, `2.5 BHK`, `3 BHK`, `18.1 Acres`, `12 G+22 Towers`, `2 Clubhouses`, `100+ Amenities`, `TS RERA P02400008615`];

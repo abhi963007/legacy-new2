@@ -8,6 +8,7 @@ import ServicesShowcase from "../components/sections/ServicesShowcase";
 import LocationCompact from "../components/sections/LocationCompact";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
 import GalleryWindowMerge from "../components/sections/GalleryWindowMerge";
+import GoldBand from "../components/sections/GoldBand";
 import CtaPosterPhoto from "../components/sections/CtaPosterPhoto";
 import { ENQUIRE_CTA, NAV_ITEMS, SITE_NAME } from "../data/site";
 import {
@@ -19,6 +20,7 @@ import {
   AMENITIES,
   PROMISE_GALLERY,
   CTA,
+  BAND_ITEMS,
 } from "../data/home";
 
 export default function HomePage() {
@@ -35,6 +37,7 @@ export default function HomePage() {
       <div id="hero" data-section="hero" data-scene className="contents">
         <HeroArchPoster {...HERO} />
       </div>
+      <div className="relative z-10"><GoldBand items={BAND_ITEMS} /></div>
       <div id="about" data-section="about">
         <AboutArchCurve {...ABOUT} />
       </div>
