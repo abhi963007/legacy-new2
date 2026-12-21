@@ -469,3 +469,8 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .hl-word { font-size: var(--hl-w); }
   .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.8 - 25.7vw), calc(100vh - 66.7vw)); }
 }
+
+/* Gallery: new clean clubhouse render (open sky on the left) — no extra zoom/offset needed */
+#gallery .gw-img { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 30% 85%; }
+@media (max-width: 700px) { #gallery .gw-img { object-position: 36% 100%; } }
+@media (min-width: 701px) { #gallery .gw-word-wrap { padding-top: clamp(6.5rem, 13svh, 9rem) !important; } }
