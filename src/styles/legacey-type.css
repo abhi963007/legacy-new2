@@ -358,3 +358,17 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 /* No hard cut between hero and the rising heart: hero photo fogs into maroon, About sits on maroon */
 #about > section { background: #4a0d12; display: flow-root; }
 .hl-shade { background: linear-gradient(180deg, rgba(8,20,48,.28) 0%, rgba(8,20,48,0) 34%, rgba(8,20,48,0) 62%, rgba(74,13,18,.55) 82%, #4a0d12 100%) !important; }
+
+/* Hero (desktop): keep the whole lock-up in the sky — text sized to the screen height,
+   photo placed so the tower tops start just below "LIVE | LEARN | GROW" */
+@media (min-width: 641px) {
+  .hl-inner { padding-top: max(5rem, 9vh); }
+  .hl-the { font-size: min(clamp(3rem, 1.5rem + 7.6vw, 9.5rem), 12vh); }
+  .hl-word { font-size: min(clamp(3.4rem, 1rem + 12.8vw, 17rem), 19vh); }
+  .hl-by { margin-top: 1.6vh; font-size: min(clamp(.95rem, .7rem + .75vw, 1.5rem), 3vh); }
+  .hl-tag { margin-top: 1.2vh; }
+  .hl-bg > img, .hl-bg > video { top: max(calc(48vh - 25.7vw), calc(100vh - 66.7vw)); bottom: auto; height: auto; aspect-ratio: 3 / 2; object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+}
+/* About stat boxes: rounded corners */
+.about-stats-item, .about-stat { border-radius: 1.25rem !important; overflow: hidden; }
