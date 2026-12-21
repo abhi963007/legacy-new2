@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.25, 1, 0.5, 1];
 
@@ -15,6 +16,7 @@ export default function LocationCompact({ label, title, text, features = [], rea
     transition: { duration: 0.9, ease: EASE, delay },
   });
   return (
+    <>
     <section className="loc-compact" aria-labelledby="loc-compact-title">
       <div className="loc-compact-wrap">
         <motion.div className="loc-compact-head" {...rise()}>
@@ -38,6 +40,10 @@ export default function LocationCompact({ label, title, text, features = [], rea
             ))}
           </div>
         )}
+      </div>
+    </section>
+    {reach && (
+      <section className="reach-sec" aria-label={String(reach.title).replace(/\*/g, "")}>
         {reach && (
           <div className="reach">
             <motion.div className="reach-text" {...rise()}>
@@ -61,12 +67,37 @@ export default function LocationCompact({ label, title, text, features = [], rea
               )}
             </motion.div>
             <motion.div className="reach-arch" {...rise(0.15)}>
-              <img src={reach.imageSrc} alt="" loading="lazy" decoding="async" />
+              <ArchSlides images={reach.images || [reach.imageSrc]} />
             </motion.div>
           </div>
         )}
-      </div>
-    </section>
+      </section>
+    )}
+    </>
+  );
+}
+
+function ArchSlides({ images }) {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce || images.length < 2) return;
+    const id = setInterval(() => setI((n) => (n + 1) % images.length), 3800);
+    return () => clearInterval(id);
+  }, [reduce, images.length]);
+  return (
+    <AnimatePresence initial={false}>
+      <motion.img
+        key={images[i]}
+        src={images[i]}
+        alt=""
+        decoding="async"
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ opacity: { duration: 1.2 }, scale: { duration: 4.5, ease: "linear" } }}
+      />
+    </AnimatePresence>
   );
 }
 
