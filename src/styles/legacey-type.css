@@ -211,11 +211,11 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .mp-brand-logo { height: clamp(4.5rem, 10vh, 6.5rem) !important; }
 
 /* About = one big heart; headline + photo sit inside it, statement and stats sit below on maroon */
-.about-heart { position: relative; container-type: inline-size; width: min(96vw, 64rem); aspect-ratio: 1000 / 900; margin: 0 auto; }
-.about-heart-content { padding-top: 31cqw; gap: 1cqw; }
-.about-heart-label { margin: 0; font-family: var(--font-label); font-size: max(0.6rem, 1.15cqw); letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.75; }
-.about-heart .about-place-title { font-size: 4.6cqw !important; line-height: 1.02; letter-spacing: -0.01em; max-width: 52cqw; text-align: center; }
-.about-heart-photo { width: 31cqw; margin-top: 1.4cqw; }
+.about-heart { position: relative; container-type: inline-size; width: min(98vw, 84rem); aspect-ratio: 1000 / 900; margin: 0 auto; }
+.about-heart-content { padding-top: 30cqw; gap: 1.2cqw; }
+.about-heart-label { margin: 0; font-family: var(--font-label); font-size: max(0.65rem, 1.4cqw); letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.75; }
+.about-heart .about-place-title { font-size: 5.4cqw !important; line-height: 1.02; letter-spacing: -0.01em; max-width: 60cqw; text-align: center; }
+.about-heart-photo { width: 38cqw; margin-top: 1.6cqw; }
 .about-heart .about-photo-wrap, .about-heart-photo { max-width: none; }
 .about-below { background: #4a0d12; color: #f6eee1; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 5rem); --secondary-foreground: #f6eee1; --gold-ink: #e8c56d; --card: #fffaf1; }
 .about-below .about-statement-em, .about-below .gold-em { color: #e8c56d; }
@@ -223,9 +223,9 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 @media (max-width: 700px) {
   .about-heart { width: 100vw; }
   .about-heart-content { padding-top: 30cqw; }
-  .about-heart .about-place-title { font-size: 6.4cqw !important; max-width: 62cqw; }
-  .about-heart-photo { width: 36cqw; }
-  .about-heart-label { font-size: 1.8cqw; }
+  .about-heart .about-place-title { font-size: 7.4cqw !important; max-width: 70cqw; }
+  .about-heart-photo { width: 44cqw; }
+  .about-heart-label { font-size: 2.2cqw; }
 }
 
 .about-heart-ctrl { margin-top: 1.4cqw; }

@@ -37,7 +37,7 @@ export default function HomePage() {
       <div id="hero" data-section="hero" data-scene className="contents">
         <HeroArchPoster {...HERO} />
       </div>
-      <div className="relative z-10"><GoldBand items={BAND_ITEMS} /></div>
+      
       <div id="about" data-section="about">
         <AboutArchCurve {...ABOUT} />
       </div>
