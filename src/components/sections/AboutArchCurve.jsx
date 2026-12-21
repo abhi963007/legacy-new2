@@ -202,11 +202,22 @@ const AboutArchCurve = ({
       ref={sectionRef}
       aria-label={title || `About`}
       className={cn(
-        `relative z-10 rounded-t-[50vw] bg-secondary pb-16 text-secondary-foreground`,
+        `relative z-10 text-secondary-foreground`,
         className,
       )}
     >
       <div className="about-arch-box relative mx-auto aspect-[2/1] w-full">
+        <svg
+          viewBox="0 0 1000 500"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full text-secondary"
+        >
+          <path
+            fill="currentColor"
+            d="M0 501 L0 300 C0 130 110 30 260 30 C390 30 470 60 500 105 C530 60 610 30 740 30 C890 30 1000 130 1000 300 L1000 501 Z"
+          />
+        </svg>
         {title && (
           <svg
             viewBox="0 0 1000 500"
@@ -216,13 +227,13 @@ const AboutArchCurve = ({
             <defs>
               <path
                 id={arcPathId}
-                d="M 110 500 A 390 390 0 0 1 890 500"
+                d="M 170 500 A 330 330 0 0 1 830 500"
                 fill="none"
               />
             </defs>
             <motion.text
               fill="currentColor"
-              fontSize={54}
+              fontSize={44}
               textAnchor="middle"
               className="uppercase [font-family:var(--font-heading)]"
               initial={
@@ -302,6 +313,7 @@ const AboutArchCurve = ({
           )}
         </div>
       </div>
+      <div className="bg-secondary pb-16 text-secondary-foreground">
       <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-6">
         {placeTitle && <EraTitle text={placeTitle} className="about-place-title" />}
         {(count > 0 || videoSrc) && (
@@ -452,6 +464,7 @@ const AboutArchCurve = ({
         {!stats?.length && note && (
           <AboutStat note={note} script={noteScript} reduceMotion={reduceMotion} />
         )}
+      </div>
       </div>
     </section>
   );

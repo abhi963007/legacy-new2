@@ -202,3 +202,4 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   font-style: normal !important; font-weight: 400 !important; letter-spacing: 0;
 }
 .ph-script { font-size: 0.7em; letter-spacing: 0.01em; text-transform: none; }
+.about-arch-mid > svg { display: none; } /* the arch itself is now the heart */
