@@ -303,3 +303,27 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   background: radial-gradient(60% 70% at 15% 70%, rgba(74,13,18,.55), transparent 70%), radial-gradient(60% 70% at 85% 70%, rgba(74,13,18,.55), transparent 70%); filter: blur(10px); }
 .about-heart { width: min(96vw, 96rem); z-index: 1; }
 @media (max-width: 700px) { .about-heart-back { margin-top: -26vh; padding-top: 4vh; background: linear-gradient(180deg, rgba(74,13,18,0) 0%, rgba(74,13,18,.45) 9vh, rgba(74,13,18,.88) 19vh, #4a0d12 25vh, #4a0d12 100%); } .about-heart-back::before { height: 28vh; } .about-heart { width: 96vw; } }
+
+/* Location — "Everything Within Reach" block (design reference) */
+.reach { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); width: min(100%, 72rem); margin: clamp(4rem, 8vw, 7rem) auto 0; }
+.reach-label { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.1rem; font-family: var(--font-label); font-size: .82rem; letter-spacing: .32em; text-transform: uppercase; color: #d9a96a; }
+.reach-label span { width: 3.8rem; height: 1px; background: #d9a96a; }
+.reach-title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.6rem, 1.6rem + 3.2vw, 4.6rem); line-height: 1.02; color: #f6eee1; }
+.reach-title em { display: block; color: #d9a96a; }
+.reach-sub { margin: 1.4rem 0 0; font-family: var(--font-label); font-size: .78rem; letter-spacing: .26em; text-transform: uppercase; color: #f6eee1; }
+.reach-list { list-style: none; margin: 2.2rem 0 0; padding: 2.2rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(217,169,106,.55); }
+.reach-list li { display: flex; flex-direction: column; gap: 1.1rem; padding: 0 1.2rem; font-family: var(--font-heading); font-size: clamp(1.05rem, .9rem + .4vw, 1.3rem); line-height: 1.3; color: #f6eee1; }
+.reach-list li:first-child { padding-left: 0; }
+.reach-list li + li { border-left: 1px solid rgba(217,169,106,.4); }
+.reach-icon { color: #d9a96a; }
+.reach-cta { display: inline-flex; align-items: center; gap: .8rem; margin-top: 2.4rem; padding: .95rem 1.6rem; border: 1px solid #d9a96a; border-radius: 999px; font-family: var(--font-label); font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: #f6eee1; text-decoration: none; transition: background .3s, color .3s; }
+.reach-cta:hover { background: #d9a96a; color: #3d0a0f; }
+.reach-arch { position: relative; aspect-ratio: 380 / 465; border-radius: 999px 999px 0 0; overflow: hidden; border: 1.5px solid #d9a96a; border-bottom: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+.reach-arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .reach { grid-template-columns: 1fr; }
+  .reach-arch { width: min(70%, 22rem); margin: 0 auto; order: -1; }
+  .reach-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; }
+  .reach-list li:nth-child(3) { border-left: 0; padding-left: 0; }
+}

@@ -6,7 +6,7 @@ const EASE = [0.25, 1, 0.5, 1];
  * Compact location section (The Legacey): one band with a heading and the
  * nearby places in a single row, in place of four full-screen slides.
  */
-export default function LocationCompact({ label, title, text, items = [], features = [], mapUrl, mapText = "Open in Google Maps" }) {
+export default function LocationCompact({ label, title, text, features = [], reach, mapUrl }) {
   const reduce = useReducedMotion();
   const rise = (delay = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 28 },
@@ -38,21 +38,45 @@ export default function LocationCompact({ label, title, text, items = [], featur
             ))}
           </div>
         )}
-        <ol className="loc-compact-list">
-          {items.map((it, i) => (
-            <motion.li key={it.title} className="loc-compact-item" {...rise(0.1 + i * 0.08)}>
-              <span className="loc-compact-num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="loc-compact-name">{it.title}</h3>
-              <p className="loc-compact-note">{it.description}</p>
-            </motion.li>
-          ))}
-        </ol>
-        {mapUrl && (
-          <motion.a className="loc-compact-map" href={mapUrl} target="_blank" rel="noopener" {...rise(0.4)}>
-            {mapText} ↗
-          </motion.a>
+        {reach && (
+          <div className="reach">
+            <motion.div className="reach-text" {...rise()}>
+              <p className="reach-label">{reach.label}<span aria-hidden="true" /></p>
+              <h3 className="reach-title">
+                {String(reach.title).split(/(\*[^*]+\*)/).map((part, i) => /^\*.+\*$/.test(part) ? <em className="gold-em" key={i}>{part.replace(/\*/g, "")}</em> : part)}
+              </h3>
+              <p className="reach-sub">{reach.text}</p>
+              <ul className="reach-list">
+                {reach.items.map((it) => (
+                  <li key={it.title}>
+                    <ReachIcon name={it.icon} />
+                    <span>{it.title}</span>
+                  </li>
+                ))}
+              </ul>
+              {mapUrl && (
+                <a className="reach-cta" href={mapUrl} target="_blank" rel="noopener">
+                  {reach.cta} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </motion.div>
+            <motion.div className="reach-arch" {...rise(0.15)}>
+              <img src={reach.imageSrc} alt="" loading="lazy" decoding="async" />
+            </motion.div>
+          </div>
         )}
       </div>
     </section>
   );
+}
+
+function ReachIcon({ name }) {
+  const p = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" };
+  const paths = {
+    car: <><path {...p} d="M5 16V11l2-5h14l2 5v5" /><path {...p} d="M4 16h20v4H4z" /><circle {...p} cx="8.5" cy="20" r="1.5" /><circle {...p} cx="19.5" cy="20" r="1.5" /><path {...p} d="M5 11h18" /></>,
+    cap: <><path {...p} d="M2 10l12-5 12 5-12 5z" /><path {...p} d="M7 12.5V18c2 2 12 2 14 0v-5.5" /><path {...p} d="M26 10v6" /></>,
+    plus: <path {...p} d="M11 3h6v8h8v6h-8v8h-6v-8H3v-6h8z" />,
+    bag: <><path {...p} d="M6 9h16l-1 16H7z" /><path {...p} d="M10 12V7a4 4 0 0 1 8 0v5" /></>,
+  };
+  return <svg viewBox="0 0 28 28" width="30" height="30" aria-hidden="true" className="reach-icon">{paths[name]}</svg>;
 }
