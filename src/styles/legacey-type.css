@@ -327,3 +327,13 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .reach-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; }
   .reach-list li:nth-child(3) { border-left: 0; padding-left: 0; }
 }
+
+/* Amenities panels: larger, more readable copy; Explore button moved lower */
+.ph-info { gap: 1.2rem; }
+.ph-count { font-size: clamp(.85rem, .75rem + .3vw, 1.05rem); opacity: .85; }
+.ph-loc { font-size: clamp(.9rem, .8rem + .35vw, 1.1rem); letter-spacing: .18em; }
+.ph-desc { font-size: clamp(1.05rem, .9rem + .5vw, 1.35rem); line-height: 1.55; max-width: 34rem; color: rgba(246,238,225,.88); }
+.ph-specs { gap: .6rem clamp(1.4rem, 2.6vw, 2.8rem); padding-top: 1.3rem; }
+.ph-specs dt { font-size: clamp(.78rem, .7rem + .25vw, .95rem); opacity: .75; }
+.ph-specs dd { font-size: clamp(1.25rem, .95rem + 1.1vw, 2rem); }
+.ph-cta { margin-top: clamp(1.4rem, 3vh, 2.4rem); padding: 1rem 2rem; font-size: clamp(.8rem, .72rem + .25vw, .95rem); }
