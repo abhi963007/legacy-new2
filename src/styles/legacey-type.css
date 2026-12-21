@@ -354,3 +354,7 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   radial-gradient(ellipse 48% 42% at 20% 22%, rgba(28,10,10,.62) 0%, rgba(28,10,10,.38) 45%, transparent 100%),
   linear-gradient(180deg, rgba(28,10,10,.35) 0%, transparent 45%),
   linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 35%, transparent 60%) !important; }
+
+/* No hard cut between hero and the rising heart: hero photo fogs into maroon, About sits on maroon */
+#about > section { background: #4a0d12; display: flow-root; }
+.hl-shade { background: linear-gradient(180deg, rgba(8,20,48,.28) 0%, rgba(8,20,48,0) 34%, rgba(8,20,48,0) 62%, rgba(74,13,18,.55) 82%, #4a0d12 100%) !important; }
