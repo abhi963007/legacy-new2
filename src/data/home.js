@@ -229,6 +229,8 @@ export const AMENITIES = {
 
 export const PROMISE_GALLERY = {
   word: `The Clubhouse`,
+  kicker: `The Legacey`,
+  subtitle: `A space for wellness, leisure and community`,
   quote: `A home built to be handed down — Legacey for generations.`,
   credit: `TS RERA No: P02400008615`,
   imageSrc: `/images/lg-architecture-1600.webp`,

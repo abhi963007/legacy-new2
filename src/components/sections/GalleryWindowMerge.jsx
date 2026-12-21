@@ -41,6 +41,8 @@ const useInsetClip = (e, t, n, r, i) =>
   useMotionTemplate`inset(${useTransform(e, MERGE_STEPS, t)}% ${useTransform(e, MERGE_STEPS, n)}% ${useTransform(e, MERGE_STEPS, r)}% ${useTransform(e, MERGE_STEPS, i)}%)`;
 const GalleryWindowMerge = ({
   word = `Sitges`,
+  kicker,
+  subtitle,
   quote = `We kept the old garden walls and let the light do the rest.`,
   credit = `Marta Roig, architect`,
   imageSrc = pexels(36808514),
@@ -151,7 +153,7 @@ const GalleryWindowMerge = ({
                 style={{
                   scale: imageScale,
                 }}
-                className="h-full w-full object-cover"
+                className="gw-img h-full w-full object-cover"
               />
             </motion.div>
             <motion.div
@@ -169,7 +171,7 @@ const GalleryWindowMerge = ({
                 style={{
                   scale: imageScale,
                 }}
-                className="h-full w-full object-cover"
+                className="gw-img h-full w-full object-cover"
               />
             </motion.div>
             <motion.div
@@ -187,6 +189,7 @@ const GalleryWindowMerge = ({
               className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
             />
             <div className="gw-word-wrap absolute inset-0 flex flex-col items-center justify-start px-[var(--gutter)] pt-[4svh] text-center text-white">
+              {kicker && <motion.p style={{ opacity: overlayOpacity }} className="gw-kicker">{kicker}<span aria-hidden="true" /></motion.p>}
               <div className="overflow-hidden pb-[0.06em]">
                 <motion.h2
                   style={{
@@ -198,6 +201,7 @@ const GalleryWindowMerge = ({
                   {String(word).includes(` `) ? (<><span className="gw-the">{String(word).split(` `)[0]}</span><span className="gw-main">{String(word).split(` `).slice(1).join(` `)}</span></>) : word}
                 </motion.h2>
               </div>
+              {subtitle && <motion.p style={{ opacity: overlayOpacity }} className="gw-sub">{subtitle}</motion.p>}
             </div>
             {(quote || credit) && (
               <motion.div
@@ -252,7 +256,7 @@ const GalleryWindowMerge = ({
             duration: 1.2,
             ease: EASE,
           }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="gw-img absolute inset-0 h-full w-full object-cover"
         />
         <motion.div
           aria-hidden="true"
@@ -263,6 +267,8 @@ const GalleryWindowMerge = ({
           className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
         />
         <div className="gw-word-wrap absolute inset-0 flex items-start justify-center px-[var(--gutter)] pt-[6svh] text-center text-white">
+          <div className="gw-mob-stack">
+          {kicker && <motion.p initial={reduceMotion ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }} className="gw-kicker">{kicker}<span aria-hidden="true" /></motion.p>}
           <motion.div
             initial={reduceMotion ? false : `hidden`}
             whileInView="show"
@@ -293,6 +299,8 @@ const GalleryWindowMerge = ({
               {String(word).includes(` `) ? (<><span className="gw-the">{String(word).split(` `)[0]}</span><span className="gw-main">{String(word).split(` `).slice(1).join(` `)}</span></>) : word}
             </motion.h2>
           </motion.div>
+          {subtitle && <motion.p initial={reduceMotion ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.8 }} className="gw-sub">{subtitle}</motion.p>}
+          </div>
         </div>
         {(quote || credit) && (
           <div className="absolute inset-x-0 bottom-8 mx-auto flex w-[var(--container)] flex-col items-center gap-3 text-center text-white">

@@ -437,3 +437,25 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .reach-sec .reach-cta:hover { background: #5a1116; color: #f6eee1; border-color: #5a1116; }
 .reach-sec .reach-arch { border-color: #9a7421; -webkit-mask-image: none; mask-image: none; border-bottom: 1.5px solid #9a7421; border-radius: 999px 999px 1.2rem 1.2rem; box-shadow: 0 24px 50px rgba(61,10,15,.18); }
 .reach-arch img { position: absolute; inset: 0; }
+
+/* Gallery "The Clubhouse" — dark serif lock-up on the light sky (design reference), photo zoomed in on the clubhouse */
+.gw-img { position: absolute !important; left: -1% !important; top: -14% !important; right: auto !important; bottom: auto !important; width: 116% !important; height: 116% !important; max-width: none !important; object-position: 28% 62%; }
+#gallery .gw-word-shade { background-image: linear-gradient(to top, rgba(0,0,0,.5) 0%, rgba(0,0,0,.12) 28%, transparent 45%) !important; }
+.gw-word-wrap { color: #3d0a0f !important; padding-top: clamp(5rem, 11svh, 8rem) !important; padding-left: clamp(1.5rem, 7vw, 8rem) !important; }
+.gw-mob-stack { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.gw-kicker { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.4rem; font-family: var(--font-label); font-size: clamp(.72rem, .64rem + .3vw, .95rem); font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: #3d0a0f; }
+.gw-kicker span { width: clamp(3rem, 6vw, 6.5rem); height: 1px; background: #b08a3e; }
+.gw-word { color: #4a0d12 !important; text-shadow: none !important; font-size: clamp(3rem, 1.4rem + 5vw, 7.6rem) !important; line-height: .95 !important; }
+.gw-word::before, .gw-mob-stack .gw-word::before { content: ""; display: block; width: clamp(2.5rem, 4.5vw, 4.5rem); height: 1px; background: #b08a3e; margin-bottom: .35em; }
+.gw-word .gw-the { font-family: "Cormorant Garamond", var(--font-heading), serif !important; font-style: normal !important; font-weight: 500 !important; font-size: .7em !important; color: #4a0d12 !important; letter-spacing: 0 !important; margin-bottom: 0 !important; line-height: 1 !important; }
+.gw-word .gw-main { font-family: "Bodoni 72 Book Italic", "Cormorant Garamond", serif; font-style: italic; font-weight: 400; color: #4a0d12; }
+.gw-sub { margin: 1rem 0 0; max-width: 24rem; font-family: var(--font-label); font-size: clamp(.72rem, .64rem + .3vw, .95rem); font-weight: 500; letter-spacing: .26em; line-height: 1.7; text-transform: uppercase; color: #3d0a0f; text-align: left; }
+.gw-sub::before { content: ""; display: block; width: clamp(5rem, 9vw, 9rem); height: 1px; background: #b08a3e; margin-bottom: 1.1rem; }
+.gw-img { top: 0 !important; left: -6% !important; width: 114% !important; height: 114% !important; object-position: 30% 100%; }
+.gw-word-wrap { padding-top: clamp(4.5rem, 9svh, 6.5rem) !important; }
+.gw-kicker { margin-bottom: 1rem; }
+.gw-word { font-size: clamp(2.4rem, .9rem + 4vw, 5.8rem) !important; }
+.gw-sub { margin-top: .8rem; font-size: clamp(.66rem, .6rem + .22vw, .85rem); }
+@media (max-width: 700px) { .gw-img { left: -20% !important; width: 125% !important; height: 112% !important; } .gw-sub { max-width: 15rem; } }
+@media (min-width: 701px) { .gw-img { left: -4% !important; width: 108% !important; height: 108% !important; object-position: 30% 8%; } }
+@media (min-width: 701px) { .gw-img { object-position: 30% 36%; } }
