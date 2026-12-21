@@ -186,16 +186,16 @@ const GalleryWindowMerge = ({
               }}
               className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
             />
-            <div className="absolute inset-0 flex flex-col items-center justify-start px-[var(--gutter)] pt-[4svh] text-center text-white">
+            <div className="gw-word-wrap absolute inset-0 flex flex-col items-center justify-start px-[var(--gutter)] pt-[4svh] text-center text-white">
               <div className="overflow-hidden pb-[0.06em]">
                 <motion.h2
                   style={{
                     y: wordY,
                     fontSize: `min(calc(var(--text-display) * 1.6), ${wordSize}vw)`,
                   }}
-                  className="uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+                  className="gw-word uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
                 >
-                  {word}
+                  {String(word).includes(` `) ? (<><span className="gw-the">{String(word).split(` `)[0]}</span><span className="gw-main">{String(word).split(` `).slice(1).join(` `)}</span></>) : word}
                 </motion.h2>
               </div>
             </div>
@@ -258,7 +258,7 @@ const GalleryWindowMerge = ({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
         />
-        <div className="absolute inset-0 flex items-start justify-center px-[var(--gutter)] pt-[6svh] text-center text-white">
+        <div className="gw-word-wrap absolute inset-0 flex items-start justify-center px-[var(--gutter)] pt-[6svh] text-center text-white">
           <motion.div
             initial={reduceMotion ? false : `hidden`}
             whileInView="show"
@@ -284,9 +284,9 @@ const GalleryWindowMerge = ({
               style={{
                 fontSize: `min(calc(var(--text-display) * 1.2), 18vw, ${wordSize}vw)`,
               }}
-              className="uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+              className="gw-word uppercase leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
             >
-              {word}
+              {String(word).includes(` `) ? (<><span className="gw-the">{String(word).split(` `)[0]}</span><span className="gw-main">{String(word).split(` `).slice(1).join(` `)}</span></>) : word}
             </motion.h2>
           </motion.div>
         </div>
