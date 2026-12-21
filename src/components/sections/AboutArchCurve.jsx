@@ -215,7 +215,7 @@ const AboutArchCurve = ({
         >
           <path
             fill="currentColor"
-            d="M0 501 L0 300 C0 130 110 30 260 30 C390 30 470 60 500 105 C530 60 610 30 740 30 C890 30 1000 130 1000 300 L1000 501 Z"
+            d="M0 501 L0 270 A270 270 0 0 1 500 129 A270 270 0 0 1 1000 270 L1000 501 Z"
           />
         </svg>
         {title && (
@@ -227,7 +227,7 @@ const AboutArchCurve = ({
             <defs>
               <path
                 id={arcPathId}
-                d="M 170 500 A 330 330 0 0 1 830 500"
+                d="M 200 500 A 300 300 0 0 1 800 500"
                 fill="none"
               />
             </defs>
