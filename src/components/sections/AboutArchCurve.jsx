@@ -206,116 +206,50 @@ const AboutArchCurve = ({
         className,
       )}
     >
-      <div className="about-arch-box relative mx-auto aspect-[2/1] w-full">
+      <div className="about-heart-back">
+      <div className="about-heart">
         <svg
-          viewBox="0 0 1000 500"
-          preserveAspectRatio="none"
+          viewBox="0 0 1000 900"
+          preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full text-secondary"
         >
           <path
             fill="currentColor"
-            d="M0 501 L0 270 A270 270 0 0 1 500 129 A270 270 0 0 1 1000 270 L1000 501 Z"
+            d="M500 175 C470 70 370 0 250 0 C100 0 0 115 0 280 C0 500 300 720 500 900 C700 720 1000 500 1000 280 C1000 115 900 0 750 0 C630 0 530 70 500 175 Z"
           />
         </svg>
         {title && (
           <svg
-            viewBox="0 0 1000 500"
+            viewBox="0 0 1000 900"
             aria-hidden="true"
             className="absolute inset-0 h-full w-full overflow-visible"
           >
             <defs>
-              <path
-                id={arcPathId}
-                d="M 200 500 A 300 300 0 0 1 800 500"
-                fill="none"
-              />
+              <path id={arcPathId} d="M 225 510 A 275 275 0 0 1 775 510" fill="none" />
             </defs>
             <motion.text
               fill="currentColor"
-              fontSize={44}
+              fontSize={34}
               textAnchor="middle"
               className="uppercase [font-family:var(--font-heading)]"
-              initial={
-                reduceMotion
-                  ? false
-                  : {
-                      letterSpacing: `0em`,
-                    }
-              }
-              whileInView={{
-                letterSpacing: `0.35em`,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.4,
-              }}
-              transition={{
-                duration: 2.2,
-                ease: EASE,
-              }}
+              initial={reduceMotion ? false : { letterSpacing: `0em` }}
+              whileInView={{ letterSpacing: `0.2em` }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 2.2, ease: EASE }}
             >
               <textPath href={`#${arcPathId}`} startOffset="50%">
-                {title}
+                {String(title).toUpperCase()}
               </textPath>
             </motion.text>
           </svg>
         )}
         {title && <h2 className="sr-only">{title}</h2>}
-        <div className="about-arch-mid absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-[clamp(1rem,3vw,3rem)]">
-          <svg
-            viewBox="0 0 40 40"
-            aria-hidden="true"
-            className="h-8 w-8 text-current lg:h-10 lg:w-10"
-          >
-            <path
-              d="M20 34.5C8 25.5 3.5 18.5 3.5 12.6 3.5 8 7 4.8 11.3 4.8c3.4 0 6.4 1.9 8.7 5.2 2.3-3.3 5.3-5.2 8.7-5.2 4.3 0 7.8 3.2 7.8 7.8 0 5.9-4.5 12.9-16.5 21.9Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <div className="h-12 w-px">
-            <DrawOnScroll
-              d="M0.5 0 V48"
-              viewBox="0 0 1 48"
-              strokeWidth={1}
-              className="h-12 text-current opacity-50"
-            />
-          </div>
+        <div className="about-heart-content absolute inset-0 flex flex-col items-center">
           {label && (
-            <motion.p
-              initial={
-                reduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      y: 12,
-                    }
-              }
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.6,
-              }}
-              transition={{
-                duration: 0.8,
-                ease: EASE,
-              }}
-              className="max-w-[16rem] text-balance text-center text-[length:var(--text-label)] uppercase leading-[1.5] tracking-[var(--label-tracking)]"
-            >
-              {label}
-            </motion.p>
+            <p className="about-heart-label">{label}</p>
           )}
-        </div>
-      </div>
-      <div className="bg-secondary pb-4 text-secondary-foreground">
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-6">
-        {placeTitle && <EraTitle text={placeTitle} className="about-place-title" />}
+          {placeTitle && <EraTitle text={placeTitle} className="about-place-title" />}
         {(count > 0 || videoSrc) && (
           <motion.div
             ref={photoRef}
@@ -323,7 +257,7 @@ const AboutArchCurve = ({
             animate={
               reduceMotion || (photoInView && photoReady) ? `show` : `hidden`
             }
-            className="about-photo-wrap mt-[clamp(2.5rem,5vw,4rem)] w-full max-w-[22rem] lg:max-w-[26rem]"
+            className="about-photo-wrap about-heart-photo"
           >
             <motion.div
               variants={{
@@ -389,7 +323,7 @@ const AboutArchCurve = ({
           </motion.div>
         )}
         {count > 1 && (
-          <div className="mt-6 flex items-center gap-6">
+          <div className="about-heart-ctrl mt-6 flex items-center gap-6">
             <button
               type="button"
               aria-label="Previous photo"
@@ -453,6 +387,11 @@ const AboutArchCurve = ({
             </button>
           </div>
         )}
+        </div>
+      </div>
+      </div>
+      <div className="about-below">
+        <div className="mx-auto flex w-[var(--container)] flex-col items-center">
         {description && (
           <AboutStatement
             text={description}
@@ -464,15 +403,7 @@ const AboutArchCurve = ({
         {!stats?.length && note && (
           <AboutStat note={note} script={noteScript} reduceMotion={reduceMotion} />
         )}
-      </div>
-      </div>
-      <div aria-hidden="true" className="about-heart-tip">
-        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="block h-full w-full text-secondary">
-          <path
-            fill="currentColor"
-            d="M0 -1 L1000 -1 L1000 70 C1000 200 760 290 500 330 C240 290 0 200 0 70 Z"
-          />
-        </svg>
+        </div>
       </div>
     </section>
   );
