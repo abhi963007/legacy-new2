@@ -41,7 +41,7 @@ export const ABOUT = {
 
 export const MISSION_VISION = {
   label: `Why The Legacey?`,
-  title: `Located in the Heart of *Manikonda*`,
+  title: `Built for a *Better* Life`,
   items: [
     {
       label: `Open, green living`,
@@ -95,7 +95,7 @@ export const SERVICES = {
 
 export const LOCATION = {
   label: `The Legacey`,
-  title: `Located in the Heart of *Manikonda*`,
+  title: `Crafted for *Generations*`,
   text: `Quick access to Hyderabad's business districts, schools and healthcare.`,
   features: [
     { kicker: `A Green-Centric Living`, text: `Landscaped walkways, double-height entrance lobbies and wide open courtyards — meant to breathe, every day.`, imageSrc: `/images/lg-courtyard-1600.webp`, imageAlt: `Central courtyard at The Legacey` },
