@@ -103,7 +103,7 @@ const GalleryWindowMerge = ({
   const quoteY = useTransform(scrollYProgress, clampRange(0.72, 0.86), [24, 0]);
   const overlayOpacity = useTransform(
     scrollYProgress,
-    clampRange(0.55, 0.8),
+    clampRange(0.66, 0.84),
     [0, 1],
   );
   const wordSize = (180 / Math.max(word?.length ?? 0, 6)).toFixed(1);
@@ -254,8 +254,12 @@ const GalleryWindowMerge = ({
           }}
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div
+        <motion.div
           aria-hidden="true"
+          initial={reduceMotion ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 1, ease: EASE, delay: 0.7 }}
           className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent gw-word-shade"
         />
         <div className="gw-word-wrap absolute inset-0 flex items-start justify-center px-[var(--gutter)] pt-[6svh] text-center text-white">

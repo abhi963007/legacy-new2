@@ -349,7 +349,8 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 #gallery .gw-word-shade { background-image: linear-gradient(105deg, rgba(36,16,13,.55) 0%, rgba(36,16,13,.18) 38%, transparent 60%), linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 35%, transparent 60%) !important; }
 /* Dark shade behind "The Clubhouse" so the white title reads on the bright sky */
 .gw-word-wrap { isolation: isolate; }
-.gw-word-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 48% 42% at 20% 22%, rgba(28,10,10,.62) 0%, rgba(28,10,10,.38) 45%, transparent 100%),
-              linear-gradient(180deg, rgba(28,10,10,.35) 0%, transparent 45%); }
 .gw-word { text-shadow: 0 2px 30px rgba(20,8,8,.55), 0 1px 3px rgba(20,8,8,.4) !important; }
+#gallery .gw-word-shade { background-image:
+  radial-gradient(ellipse 48% 42% at 20% 22%, rgba(28,10,10,.62) 0%, rgba(28,10,10,.38) 45%, transparent 100%),
+  linear-gradient(180deg, rgba(28,10,10,.35) 0%, transparent 45%),
+  linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 35%, transparent 60%) !important; }
