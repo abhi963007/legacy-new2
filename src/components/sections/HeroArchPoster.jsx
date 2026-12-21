@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useScroll,
@@ -41,7 +41,7 @@ const Sunburst = ({ className }) => (
  * an arch-shaped panel rises and opens to reveal the scroll-scrubbed video with
  * the big title, side labels, marquee and a magnetic "Enquire" button.
  */
-const HeroArchPoster = ({
+const HeroArchPosterInner = ({
   title = `Villa Solenne`,
   script = `Sitges`,
   labelLeft = `A place`,
@@ -97,13 +97,13 @@ const HeroArchPoster = ({
   const wordOffsets = titleWords.map(
     (e, t) => titleWords.slice(0, t).join(``).length,
   );
-  const titleDelay = playIntro ? introDelay + PANEL_RISEN + 0.05 : introDelay;
+  // The big title waits until the arch has opened, so nothing is ever
+  // half-drawn inside the small arch (that read as a glitch).
+  const titleDelay = playIntro ? introDelay + PANEL_RISEN + 0.5 : introDelay;
   const scriptDelay = playIntro
-    ? introDelay + PANEL_RISEN + 0.35
+    ? titleDelay + titleWords.join(``).length * 0.025 + 0.35
     : introDelay + titleWords.join(``).length * 0.03 + 0.4;
-  const detailsDelay = playIntro
-    ? introDelay + PANEL_RISEN + 0.6
-    : scriptDelay + 0.2;
+  const detailsDelay = playIntro ? scriptDelay + 0.5 : scriptDelay + 0.2;
   const marqueeItems = marquee.length ? marquee : [``];
   const { W: vw, H: vh } = viewport;
   const clipStartTop = vh * 1.04;
@@ -174,7 +174,7 @@ const HeroArchPoster = ({
               duration: 0.5,
               delay: introDelay + PANEL_RISEN + 0.1,
             }}
-            className="pointer-events-none absolute inset-0"
+            className="hero-splash pointer-events-none absolute inset-0"
           >
             <motion.div
               initial={{
@@ -189,21 +189,6 @@ const HeroArchPoster = ({
               }}
               className="absolute inset-[0.75rem] rounded-[1.25rem] border border-deep-foreground/10 lg:inset-[1rem]"
             />
-            <motion.p
-              initial={{
-                opacity: 0,
-              }}
-              animate={{
-                opacity: 0.05,
-              }}
-              transition={{
-                duration: 1,
-                delay: introDelay + 0.5,
-              }}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-12 whitespace-nowrap font-[family-name:var(--font-script)] text-[38vw] leading-none normal-case"
-            >
-              {script}
-            </motion.p>
             <motion.div
               initial={{
                 opacity: 0,
@@ -483,15 +468,18 @@ const HeroArchPoster = ({
                         ? false
                         : {
                             clipPath: `inset(-30% 100% -30% -40%)`,
+                            opacity: 0,
                           }
                     }
                     animate={{
                       clipPath: `inset(-30% -40% -30% -40%)`,
+                      opacity: 1,
                     }}
                     transition={{
                       duration: 0.9,
                       ease: EASE_IN_OUT,
                       delay: scriptDelay,
+                      opacity: { duration: 0.05, delay: scriptDelay },
                     }}
                     className="pointer-events-none mt-[0.1em] self-center whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 lg:text-[length:calc(var(--text-display)*0.5)]"
                   >
@@ -624,5 +612,50 @@ const HeroArchPoster = ({
       </div>
     </section>
   );
+};
+
+/* Start the intro only once the fonts and the hero picture are ready (max 2.5s),
+   so text never swaps font and the picture never pops in during the animation. */
+const HeroArchPoster = (props) => {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    const go = () => alive && setReady(true);
+    const fonts = typeof document !== `undefined` && document.fonts;
+    const loads = [];
+    if (fonts && fonts.load) {
+      [
+        `500 1em "Cormorant Garamond"`,
+        `500 italic 1em "Cormorant Garamond"`,
+        `400 1em "sloop-script-three"`,
+        `400 1em "Manrope Variable"`,
+      ].forEach((f) => loads.push(fonts.load(f).catch(() => null)));
+    }
+    if (props.imageSrc && !/\.(mp4|webm)(\?|$)/i.test(props.imageSrc)) {
+      loads.push(
+        new Promise((res) => {
+          const img = new Image();
+          img.onload = img.onerror = () => res();
+          img.src = props.imageSrc;
+          if (img.decode) img.decode().then(res, res);
+        }),
+      );
+    }
+    Promise.all(loads).then(go);
+    const t = setTimeout(go, 2500);
+    return () => {
+      alive = false;
+      clearTimeout(t);
+    };
+  }, [props.imageSrc]);
+  if (!ready) {
+    return (
+      <section
+        aria-label="Hero"
+        className="sticky top-0 z-[-1] h-svh bg-deep text-deep-foreground"
+      />
+    );
+  }
+  return <HeroArchPosterInner {...props} />;
 };
 export default HeroArchPoster;

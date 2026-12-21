@@ -101,3 +101,8 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
   overflow: visible !important;
   clip-path: inset(-0.2em -0.3em -0.5em -0.3em);
 }
+
+/* Hero intro splash keeps its capitals (headings elsewhere are Title Case). */
+.hero-splash [class*="font-heading"], .hero-splash [class*="font-heading"] * { text-transform: uppercase !important; letter-spacing: 0.02em; }
+/* Hero title letters rise from below a tight mask; extra room here would let them peek early. */
+#hero .overflow-hidden { overflow: hidden !important; clip-path: none !important; }
