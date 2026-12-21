@@ -1,7 +1,7 @@
 import { SmoothScroll } from "../components/kit/SmoothScroll";
 import Navbar from "../components/layout/Navbar";
 import SiteFooter from "../components/layout/SiteFooter";
-import HeroArchPoster from "../components/sections/HeroArchPoster";
+import HeroLegacey from "../components/sections/HeroLegacey";
 import AboutArchCurve from "../components/sections/AboutArchCurve";
 import MissionVisionFlip from "../components/sections/MissionVisionFlip";
 import ServicesShowcase from "../components/sections/ServicesShowcase";
@@ -35,7 +35,7 @@ export default function HomePage() {
       <div className="kit-pattern" aria-hidden="true" />
       <Navbar brand={SITE_NAME} navItems={NAV_ITEMS} cta={ENQUIRE_CTA} pillNav={false} />
       <div id="hero" data-section="hero" data-scene className="contents">
-        <HeroArchPoster {...HERO} />
+        <HeroLegacey {...HERO} />
       </div>
       
       <div id="about" data-section="about">

@@ -1,0 +1,44 @@
+import { motion, useReducedMotion } from "motion/react";
+
+const EASE = [0.25, 1, 0.5, 1];
+const isVideo = (s) => /\.(mp4|webm|mov)(\?|$)/i.test(s || "");
+
+/**
+ * Hero (design reference): full-bleed elevation behind a big serif
+ * "THE / LEGACEY" lock-up. The background takes an image or, when imageSrc is a
+ * video file, a looping muted video.
+ */
+export default function HeroLegacey({ labelLeft, labelRight, imageSrc, imageAlt = "", script, tagline = ["Live", "Learn", "Grow"] }) {
+  const reduce = useReducedMotion();
+  const rise = (delay = 0, y = 28) => ({
+    initial: reduce ? false : { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 1.1, ease: EASE, delay },
+  });
+  return (
+    <section className="hl" aria-label="The Legacey">
+      <div className="hl-bg" aria-hidden={!imageAlt}>
+        {isVideo(imageSrc) ? (
+          <video src={imageSrc} autoPlay muted loop playsInline preload="auto" />
+        ) : (
+          <motion.img src={imageSrc} alt={imageAlt} initial={reduce ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }} fetchPriority="high" />
+        )}
+        <div className="hl-shade" />
+      </div>
+      <div className="hl-inner">
+        <motion.div className="hl-top" {...rise(0.15)}>
+          <span className="hl-side">{labelLeft}</span>
+          <span className="hl-rule" />
+          <span className="hl-the">The</span>
+          <span className="hl-rule" />
+          <span className="hl-side">{labelRight}</span>
+        </motion.div>
+        <motion.h1 className="hl-word" {...rise(0.4, 40)}>Legacey</motion.h1>
+        <motion.p className="hl-by" {...rise(0.8, 16)}>{script}</motion.p>
+        <motion.p className="hl-tag" {...rise(1, 12)}>
+          {tagline.map((t, i) => (<span key={t}>{i > 0 && <i aria-hidden="true">|</i>}{t}</span>))}
+        </motion.p>
+      </div>
+    </section>
+  );
+}

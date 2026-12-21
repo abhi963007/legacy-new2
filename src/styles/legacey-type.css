@@ -247,3 +247,51 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .loc-feat-body { margin: 0.9rem 0 0.8rem; font-family: var(--font-heading); font-size: clamp(1.25rem, 1rem + 0.9vw, 1.7rem); line-height: 1.25; color: #f6eee1; }
 .loc-feat-by { margin: 0; font-family: var(--font-label); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(246,238,225,.8); }
 @media (max-width: 760px) { .loc-feat, .loc-feat-r { flex-direction: column; align-items: stretch; } .loc-glass { flex-basis: auto; } }
+
+/* Hero: THE / LEGACEY lock-up over the full elevation (design reference) */
+.hl { position: relative; min-height: 100svh; overflow: hidden; background: #0d1b36; color: #f3ead8; }
+.hl-bg, .hl-bg > img, .hl-bg > video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hl-bg > img, .hl-bg > video { object-fit: cover; object-position: center bottom; }
+.hl-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,20,48,.28) 0%, rgba(8,20,48,0) 38%, rgba(8,20,48,0) 70%, rgba(36,8,12,.55) 100%); }
+.hl-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: clamp(5.5rem, 10vh, 7.5rem) 1.25rem 0; }
+.hl-top { display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 2.6vw, 2.6rem); width: min(100%, 84rem); }
+.hl-side { font-family: var(--font-label); font-weight: 600; font-size: clamp(0.62rem, 0.5rem + 0.45vw, 0.95rem); letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
+.hl-rule { flex: 1 1 0; max-width: 11rem; height: 1px; background: rgba(243,234,216,.55); }
+.hl-the { font-family: "Cormorant Garamond", var(--font-heading), serif; font-weight: 500; font-size: clamp(3.6rem, 2rem + 9.6vw, 11.5rem); line-height: .86; letter-spacing: .03em; text-transform: uppercase; background: linear-gradient(180deg, #fbf5e8 40%, #d9cdb6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.hl-word { margin: -0.02em 0 0; font-family: "Cormorant Garamond", var(--font-heading), serif; font-weight: 500; font-size: clamp(3.8rem, 1.2rem + 15.5vw, 21rem); line-height: .86; letter-spacing: .015em; text-transform: uppercase; background: linear-gradient(180deg, #fbf5e8 0%, #efe6d3 45%, rgba(239,230,211,.05) 98%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hl-by { margin: clamp(.8rem, 1.6vw, 1.6rem) 0 0; font-family: var(--font-label); font-weight: 500; font-size: clamp(.95rem, .7rem + .75vw, 1.5rem); letter-spacing: .08em; color: #f6eee1; }
+.hl-tag { margin: clamp(.8rem, 1.4vw, 1.4rem) 0 0; display: flex; gap: .9rem; align-items: center; font-family: var(--font-label); font-weight: 600; font-size: clamp(.6rem, .5rem + .3vw, .8rem); letter-spacing: .3em; text-transform: uppercase; }
+.hl-tag i { font-style: normal; opacity: .6; margin-right: .9rem; }
+@media (max-width: 640px) {
+  .hl-top { flex-wrap: wrap; row-gap: .9rem; }
+  .hl-side:first-child { order: 1; } .hl-side:last-child { order: 2; }
+  .hl-rule { display: none; }
+  .hl-the { order: 3; flex-basis: 100%; }
+  .hl-top { justify-content: space-between; padding: 0 .3rem; }
+}
+
+.hl { background: linear-gradient(180deg, #0f2a58 0%, #1a4585 55%, #2a5a99 100%); }
+.hl-bg > img, .hl-bg > video { top: auto; bottom: 0; height: 84%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%); mask-image: linear-gradient(180deg, transparent 0, #000 24%); }
+.hl-the { font-size: clamp(3rem, 1.5rem + 7.6vw, 9.5rem); }
+.hl-word { font-size: clamp(3.4rem, 1rem + 12.8vw, 17rem); background-image: linear-gradient(180deg, #fbf5e8 0%, #efe6d3 55%, rgba(239,230,211,.15) 100%); }
+@media (max-width: 640px) { .hl-bg > img, .hl-bg > video { height: 70%; } .hl-word { font-size: 15.5vw; } .hl-the { font-size: 17vw; } }
+
+@media (min-width: 641px) { .hl-bg > img, .hl-bg > video { height: auto; min-height: 0; bottom: -17vh; object-fit: cover; aspect-ratio: 16 / 9; } }
+
+/* Location features: bigger copy + glass-morphism hover (scoped to .loc-feat only) */
+.loc-feats { width: min(100%, 70rem); }
+.loc-feat { gap: clamp(2rem, 5vw, 4.5rem); }
+.loc-glass { position: relative; overflow: hidden; transition: transform .6s cubic-bezier(.25,1,.5,1), box-shadow .6s, background .6s, backdrop-filter .6s; }
+.loc-glass img { transition: transform .9s cubic-bezier(.25,1,.5,1), filter .6s; }
+.loc-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: linear-gradient(120deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.08) 38%, rgba(255,255,255,0) 55%, rgba(255,255,255,.16) 100%); }
+.loc-feat:hover .loc-glass { transform: translateY(-6px) scale(1.015);
+  background: linear-gradient(145deg, rgba(255,240,225,.55), rgba(255,255,255,.18) 45%, rgba(255,230,210,.5));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 0 60px rgba(255,190,150,.4), 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.65), inset 0 0 28px rgba(255,255,255,.35); }
+.loc-feat:hover .loc-glass::after { opacity: 1; }
+.loc-feat:hover .loc-glass img { transform: scale(1.04); filter: saturate(1.08) brightness(1.04); }
+.loc-feat-rule { width: 3rem; margin-bottom: 1.4rem; }
+.loc-feat-kicker { font-size: clamp(.8rem, .7rem + .3vw, 1rem); letter-spacing: .2em; }
+.loc-feat-body { font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.4rem); line-height: 1.22; margin: 1.1rem 0 1.2rem; }
+.loc-feat-by { font-size: clamp(.68rem, .6rem + .2vw, .82rem); }
