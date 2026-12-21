@@ -122,6 +122,24 @@ export const AMENITIES = {
   label: `Lifestyle`,
   title: `Amenities`,
   script: `for every age`,
+  clubhouses: [
+    {
+      name: `Clubhouse 1`,
+      tagline: `Celebrate & unwind`,
+      imageSrc: `/images/lg-clubhouse-1600.webp`,
+      imageAlt: `Clubhouse 1 at The Legacey`,
+      details: [`Banquet halls`, `Study & library`, `Fitness centre`, `Spa & lounges`],
+      href: `#footer`,
+    },
+    {
+      name: `Clubhouse 2`,
+      tagline: `Play & everyday ease`,
+      imageSrc: `/images/lg-architecture-1600.webp`,
+      imageAlt: `Clubhouse 2 at The Legacey`,
+      details: [`Swimming & kids' pools`, `Badminton & indoor games`, `BBQ terrace`, `Supermarket`],
+      href: `#footer`,
+    },
+  ],
   items: [
     {
       name: `Central Courtyard`,

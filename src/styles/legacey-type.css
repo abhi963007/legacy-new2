@@ -372,3 +372,30 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 }
 /* About stat boxes: rounded corners */
 .about-stats-item, .about-stat { border-radius: 1.25rem !important; overflow: hidden; }
+
+/* Amenities: centred heading + two clubhouse cards with hover details */
+.chc { padding: clamp(5rem, 10vw, 8rem) var(--gutter, 1.25rem); background: #4a0d12; color: #f6eee1; }
+.chc-head { text-align: center; max-width: 48rem; margin: 0 auto; }
+.chc-label { margin: 0 0 1rem; font-family: var(--font-label); font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; color: #e8c56d; }
+.chc-title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(3rem, 2rem + 4vw, 6rem); line-height: 1; color: #f6eee1; }
+.chc-script { margin: .3rem 0 0; font-family: "Bodoni 72 Book Italic", "Cormorant Garamond", serif; font-style: italic; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.8rem); color: #e8c56d; text-transform: none !important; letter-spacing: 0 !important; }
+.chc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); width: min(100%, 76rem); margin: clamp(3rem, 6vw, 4.5rem) auto 0; }
+.chc-card { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; outline: none; }
+.chc-media { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 1.75rem; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.4); border: 1px solid rgba(232,197,109,.35); }
+.chc-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.25,1,.5,1), filter .6s; }
+.chc-num { position: absolute; top: 1.1rem; left: 1.2rem; padding: .45rem .9rem; border-radius: 999px; background: rgba(61,10,15,.85); font-family: var(--font-label); font-size: .78rem; font-weight: 600; letter-spacing: .16em; color: #f6eee1; }
+.chc-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.4rem, 3vw, 2.4rem);
+  background: linear-gradient(180deg, rgba(40,8,12,0) 30%, rgba(40,8,12,.55) 60%, rgba(40,8,12,.88) 100%); }
+.chc-name { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem); line-height: 1; color: #fff; }
+.chc-tag { margin: .5rem 0 0; font-family: var(--font-label); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #e8c56d; }
+.chc-details { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.4rem;
+  max-height: 0; opacity: 0; overflow: hidden; transform: translateY(12px); transition: max-height .6s cubic-bezier(.25,1,.5,1), opacity .5s, transform .6s cubic-bezier(.25,1,.5,1), margin .6s; }
+.chc-details li { position: relative; padding-left: 1.1rem; font-family: var(--font-label); font-size: clamp(.9rem, .82rem + .25vw, 1.05rem); color: #f6eee1; }
+.chc-details li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: #e8c56d; }
+.chc-card:hover .chc-media img, .chc-card:focus-within .chc-media img, .chc-card:focus .chc-media img { transform: scale(1.06); filter: brightness(.85); }
+.chc-card:hover .chc-details, .chc-card:focus-within .chc-details, .chc-card:focus .chc-details { max-height: 12rem; opacity: 1; transform: none; margin-top: 1.2rem; }
+.chc-card:hover .chc-overlay, .chc-card:focus .chc-overlay { background: linear-gradient(180deg, rgba(40,8,12,.1) 0%, rgba(40,8,12,.6) 45%, rgba(40,8,12,.92) 100%); }
+.chc-cta { display: inline-flex; align-items: center; gap: .7rem; padding: 1rem 2.2rem; border: 1px solid #e8c56d; border-radius: 999px; font-family: var(--font-label); font-size: .85rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #f6eee1; text-decoration: none; transition: background .3s, color .3s; }
+.chc-cta:hover { background: #e8c56d; color: #3d0a0f; }
+@media (hover: none) { .chc-details { max-height: 12rem; opacity: 1; transform: none; margin-top: 1.2rem; } }
+@media (max-width: 760px) { .chc-grid { grid-template-columns: 1fr; } .chc-media { aspect-ratio: 4 / 3.4; } }

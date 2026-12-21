@@ -6,7 +6,7 @@ import AboutArchCurve from "../components/sections/AboutArchCurve";
 import MissionVisionFlip from "../components/sections/MissionVisionFlip";
 import ServicesShowcase from "../components/sections/ServicesShowcase";
 import LocationCompact from "../components/sections/LocationCompact";
-import ProjectsHScroll from "../components/sections/ProjectsHScroll";
+import ClubhouseCards from "../components/sections/ClubhouseCards";
 import GalleryWindowMerge from "../components/sections/GalleryWindowMerge";
 import GoldBand from "../components/sections/GoldBand";
 import CtaPosterPhoto from "../components/sections/CtaPosterPhoto";
@@ -51,7 +51,7 @@ export default function HomePage() {
         <LocationCompact {...LOCATION} />
       </div>
       <div id="amenities" data-section="pricing">
-        <ProjectsHScroll {...AMENITIES} />
+        <ClubhouseCards {...AMENITIES} />
       </div>
       <div id="gallery" data-section="gallery" data-scene data-gallery>
         <GalleryWindowMerge {...PROMISE_GALLERY} />
