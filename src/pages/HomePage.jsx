@@ -5,7 +5,7 @@ import HeroArchPoster from "../components/sections/HeroArchPoster";
 import AboutArchCurve from "../components/sections/AboutArchCurve";
 import MissionVisionFlip from "../components/sections/MissionVisionFlip";
 import ServicesShowcase from "../components/sections/ServicesShowcase";
-import ProcessRouteLine from "../components/sections/ProcessRouteLine";
+import LocationCompact from "../components/sections/LocationCompact";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
 import GalleryWindowMerge from "../components/sections/GalleryWindowMerge";
 import CtaPosterPhoto from "../components/sections/CtaPosterPhoto";
@@ -15,7 +15,7 @@ import {
   ABOUT,
   MISSION_VISION,
   SERVICES,
-  LOCATION_ROUTE,
+  LOCATION,
   AMENITIES,
   PROMISE_GALLERY,
   CTA,
@@ -45,7 +45,7 @@ export default function HomePage() {
         <ServicesShowcase {...SERVICES} />
       </div>
       <div id="location" data-section="process">
-        <ProcessRouteLine {...LOCATION_ROUTE} />
+        <LocationCompact {...LOCATION} />
       </div>
       <div id="amenities" data-section="pricing">
         <ProjectsHScroll {...AMENITIES} />

@@ -74,6 +74,26 @@ function AboutStatement({ text, highlight, reduceMotion }) {
 }
 
 /* "40+ projects delivered" as a big counting number between two drawn rules. */
+/** A row of key project stats, each shown once (The Legacey). */
+function AboutStats({ stats, reduceMotion }) {
+  return (
+    <motion.dl
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ duration: 0.9, ease: EASE }}
+      className="about-stats"
+    >
+      {stats.map((st) => (
+        <div key={st.label} className="about-stats-item">
+          <dt className="about-stats-num">{st.value}</dt>
+          <dd className="about-stats-label">{st.label}</dd>
+        </div>
+      ))}
+    </motion.dl>
+  );
+}
+
 function AboutStat({ note, script, reduceMotion }) {
   const m = String(note).match(/^(\S*\d\S*)\s+(.+)$/);
   const value = m ? m[1] : null;
@@ -124,6 +144,8 @@ const AboutArchCurve = ({
   descriptionHighlight,
   // Optional handwritten accent under the note's number.
   noteScript,
+  // Optional row of stats (replaces the single note).
+  stats,
   // Optional scroll-scrubbed video shown instead of the photo slider.
   videoSrc,
   videoAlt = ``,
@@ -286,7 +308,7 @@ const AboutArchCurve = ({
         </div>
       </div>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-6">
-        {placeTitle && <EraTitle text={placeTitle} className="uppercase" />}
+        {placeTitle && <EraTitle text={placeTitle} className="about-place-title" />}
         {(count > 0 || videoSrc) && (
           <motion.div
             ref={photoRef}
@@ -431,7 +453,8 @@ const AboutArchCurve = ({
             reduceMotion={reduceMotion}
           />
         )}
-        {note && (
+        {stats?.length ? <AboutStats stats={stats} reduceMotion={reduceMotion} /> : null}
+        {!stats?.length && note && (
           <AboutStat note={note} script={noteScript} reduceMotion={reduceMotion} />
         )}
       </div>

@@ -98,8 +98,8 @@ function SiteFooter() {
             <div className="sf-intro-top">
               <LogoMark className="sf-logo" tone="gold" />
               <p className="sf-lead">
-                18.1 acres, 12 G+22 towers and two clubhouses in the heart of
-                Manikonda, Hyderabad. TS RERA No: P02400008615.
+                Luxury 2, 2.5 &amp; 3 BHK residences in Manikonda, Hyderabad.
+                TS RERA No: P02400008615.
               </p>
             </div>
             <a href={`/contact-us`} className="sf-btn">

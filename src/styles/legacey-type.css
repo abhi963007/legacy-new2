@@ -1,0 +1,84 @@
+/* The Legacey — readable luxury typography (review: Dec 2026).
+   Cormorant Garamond headings in Title Case, Manrope for body and labels.
+   Loaded last so it overrides the template's condensed all-caps display font. */
+:root {
+  --font-heading: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope Variable", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Manrope Variable", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --heading-weight: 500;
+  --heading-tracking: -0.01em;
+  --heading-leading: 1.08;
+}
+
+/* Headings read in Title Case, not all caps. */
+h1, h2, h3, h4,
+:where(h1, h2, h3, h4) *,
+[class*="font-heading"],
+.about-place-title, .about-place-title * {
+  text-transform: none !important;
+}
+/* The project name keeps the capitals of the logo. */
+#hero h1, #hero h1 * { text-transform: uppercase !important; letter-spacing: 0.02em; }
+
+/* Cormorant's default old-style numbers sit low in stats and sizes. */
+h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-fact dd {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+/* About: one stats row (each key number appears once on the page). */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  width: min(100%, 64rem);
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+}
+.about-stats-item {
+  padding: clamp(1.5rem, 3vw, 2.25rem) 1rem 0;
+  text-align: center;
+}
+.about-stats-item + .about-stats-item { border-left: 1px solid color-mix(in srgb, var(--primary) 18%, transparent); }
+.about-stats-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 2rem + 2.4vw, 4.25rem);
+  line-height: 1;
+  color: var(--primary);
+}
+.about-stats-label {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+}
+@media (max-width: 700px) {
+  .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-stats-item:nth-child(3) { border-left: 0; }
+}
+
+/* Location: compact band instead of four full-screen slides. */
+.loc-compact { background: var(--deep); color: var(--deep-foreground); padding: clamp(5rem, 10vw, 8rem) 0; }
+.loc-compact-wrap { width: min(100% - 2.5rem, 78rem); margin: 0 auto; }
+.loc-compact-head { max-width: 40rem; }
+.loc-compact-label { font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold-light); margin: 0 0 1rem; }
+.loc-compact-title { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); margin: 0; color: var(--deep-foreground); }
+.loc-compact-text { margin: 1.25rem 0 0; font-size: 1.05rem; line-height: 1.6; opacity: 0.8; }
+.loc-compact-list { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.loc-compact-item { padding: 1.75rem 1.5rem 0 0; }
+.loc-compact-item + .loc-compact-item { padding-left: 1.5rem; border-left: 1px solid color-mix(in srgb, var(--gold) 25%, transparent); }
+.loc-compact-num { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.14em; color: var(--gold); }
+.loc-compact-name { margin: 0.9rem 0 0.5rem; font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); line-height: 1.1; color: var(--deep-foreground); }
+.loc-compact-note { margin: 0; font-size: 0.95rem; opacity: 0.75; }
+.loc-compact-map { display: inline-block; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: 0.85rem 1.5rem; border: 1px solid var(--gold); border-radius: 999px; font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; color: var(--deep-foreground); text-decoration: none; transition: background 0.3s, color 0.3s; }
+.loc-compact-map:hover { background: var(--gold); color: var(--deep); }
+@media (max-width: 900px) {
+  .loc-compact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .loc-compact-item:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .loc-compact-list { grid-template-columns: 1fr; }
+  .loc-compact-item + .loc-compact-item { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--gold) 25%, transparent); }
+}

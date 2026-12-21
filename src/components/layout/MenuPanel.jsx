@@ -5,8 +5,8 @@ const IMG = `/images/`;
 const PREVIEW = [
   [/residences/, `lg-courtyard-1600.webp`, `2 · 2.5 · 3 BHK`],
   [/amenities/, `lg-clubhouse-1600.webp`, `100+ amenities`],
-  [/location/, `lg-aerial-1600.webp`, `Heart of Manikonda`],
-  [/about/, `lg-towers-1600.webp`, `18.1 acres · 12 towers`],
+  [/location/, `lg-aerial-1600.webp`, `Manikonda, Hyderabad`],
+  [/about/, `lg-towers-1600.webp`, `About the project`],
   [/contact/, `lg-cam-09-1600.webp`, `Visit us`],
   [/.*/, `lg-hero-day-1600.webp`, `Legacey for generations`],
 ];
