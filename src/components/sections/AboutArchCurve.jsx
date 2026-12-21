@@ -226,15 +226,15 @@ const AboutArchCurve = ({
             className="absolute inset-0 h-full w-full overflow-visible"
           >
             <defs>
-              <path id={arcPathId} d="M 205 510 A 295 295 0 0 1 795 510" fill="none" />
+              <path id={arcPathId} d="M 190 520 A 310 310 0 0 1 810 520" fill="none" />
             </defs>
             <motion.text
               fill="currentColor"
-              fontSize={40}
+              fontSize={46}
               textAnchor="middle"
               className="uppercase [font-family:var(--font-heading)]"
               initial={reduceMotion ? false : { letterSpacing: `0em` }}
-              whileInView={{ letterSpacing: `0.2em` }}
+              whileInView={{ letterSpacing: `0.12em` }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 2.2, ease: EASE }}
             >
