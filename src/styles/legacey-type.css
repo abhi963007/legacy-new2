@@ -337,3 +337,6 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .ph-specs dt { font-size: clamp(.78rem, .7rem + .25vw, .95rem); opacity: .75; }
 .ph-specs dd { font-size: clamp(1.25rem, .95rem + 1.1vw, 2rem); }
 .ph-cta { margin-top: clamp(1.4rem, 3vh, 2.4rem); padding: 1rem 2rem; font-size: clamp(.8rem, .72rem + .25vw, .95rem); }
+
+/* Footer lead: clean sans with straight (lining) numbers so the RERA number reads clearly */
+.sf-lead { font-family: "Manrope Variable", Manrope, var(--font-label), sans-serif !important; font-weight: 400; font-size: clamp(1rem, .9rem + .35vw, 1.2rem) !important; line-height: 1.6 !important; letter-spacing: .01em; font-variant-numeric: lining-nums; }
