@@ -133,3 +133,40 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
 #hero .hero-side p { font-size: clamp(0.8rem, 3.2vw, 1rem); }
 @media (min-width: 1024px) { #hero .hero-side p { font-size: clamp(1.1rem, 1.7vw, 1.6rem); } }
 .hero-splash div[class*="tracking-[0.6em]"] { font-size: clamp(0.8rem, 1.2vw, 1.1rem); letter-spacing: 0.3em; }
+
+/* ======================================================================
+   Black + gold luxury theme (reference: 10X Concierge / SB Financial / Nrok)
+   ====================================================================== */
+:root {
+  --background: #0d0c0a;
+  --foreground: #f3ead8;
+  --card: #171512;
+  --card-foreground: #f3ead8;
+  --popover: #171512;
+  --popover-foreground: #f3ead8;
+  --primary: #d0ae54;
+  --primary-foreground: #0d0c0a;
+  --secondary: #141210;
+  --secondary-foreground: #f3ead8;
+  --muted: #171512;
+  --muted-foreground: #b9ad96;
+  --accent: #d0ae54;
+  --accent-foreground: #0d0c0a;
+  --deep: #090806;
+  --deep-foreground: #f3ead8;
+  --border: rgba(208, 174, 84, 0.28);
+  --input: rgba(208, 174, 84, 0.28);
+  --gold-grad: linear-gradient(90deg, #8a6a24 0%, #e9cd7a 30%, #f6e7a8 50%, #e9cd7a 70%, #8a6a24 100%);
+}
+body { background: var(--background); color: var(--foreground); }
+
+/* Gold gradient bands between sections (SB Financial reference) */
+#location::before, #amenities::before, #cta::before { content: ""; display: block; height: 7px; background: var(--gold-grad); }
+/* Gold-outlined primary buttons, thin gold hairlines on cards (10X Concierge reference) */
+.loc-compact { background: #0a0908; }
+.about-stats { border-color: rgba(208,174,84,0.4); }
+
+.ph-script { transform: none !important; color: var(--gold) !important; margin-top: 0.5rem; }
+.about-statement-em, .about-statement em { color: var(--gold) !important; font-style: italic; }
+/* Inner-page taglines (EraTitle script): straight, gold, readable */
+p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none !important; font-size: clamp(1.1rem, 0.9rem + 1.2vw, 1.9rem) !important; letter-spacing: 0.14em; color: var(--gold); margin-left: auto; margin-right: auto; }
