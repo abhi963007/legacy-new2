@@ -313,7 +313,7 @@ const AboutArchCurve = ({
           )}
         </div>
       </div>
-      <div className="bg-secondary pb-16 text-secondary-foreground">
+      <div className="bg-secondary pb-4 text-secondary-foreground">
       <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-6">
         {placeTitle && <EraTitle text={placeTitle} className="about-place-title" />}
         {(count > 0 || videoSrc) && (
@@ -465,6 +465,14 @@ const AboutArchCurve = ({
           <AboutStat note={note} script={noteScript} reduceMotion={reduceMotion} />
         )}
       </div>
+      </div>
+      <div aria-hidden="true" className="about-heart-tip">
+        <svg viewBox="0 0 1000 330" preserveAspectRatio="none" className="block h-full w-full text-secondary">
+          <path
+            fill="currentColor"
+            d="M0 -1 L1000 -1 L1000 70 C1000 200 760 290 500 330 C240 290 0 200 0 70 Z"
+          />
+        </svg>
       </div>
     </section>
   );

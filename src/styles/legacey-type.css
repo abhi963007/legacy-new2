@@ -203,3 +203,6 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 }
 .ph-script { font-size: 0.7em; letter-spacing: 0.01em; text-transform: none; }
 .about-arch-mid > svg { display: none; } /* the arch itself is now the heart */
+
+/* Heart tip: the About section ends in the point of the heart */
+.about-heart-tip { background: #4a0d12; width: 100%; aspect-ratio: 1000 / 330; max-height: 26rem; }
