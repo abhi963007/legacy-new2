@@ -96,7 +96,7 @@ function SiteFooter() {
         <div className="sf-grid">
           <div className="sf-intro">
             <div className="sf-intro-top">
-              <LogoMark className="sf-logo" tone="gold" />
+              <img src="/brand/logo-full-white.png" alt="The Legacey by Ananda Homes" width={447} height={455} className="sf-logo" />
               <p className="sf-lead">
                 Luxury 2, 2.5 &amp; 3 BHK residences in Manikonda, Hyderabad.
                 TS RERA No: P02400008615.
