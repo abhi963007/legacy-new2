@@ -6,7 +6,7 @@ const EASE = [0.25, 1, 0.5, 1];
  * Compact location section (The Legacey): one band with a heading and the
  * nearby places in a single row, in place of four full-screen slides.
  */
-export default function LocationCompact({ label, title, text, items = [], mapUrl, mapText = "Open in Google Maps" }) {
+export default function LocationCompact({ label, title, text, items = [], features = [], mapUrl, mapText = "Open in Google Maps" }) {
   const reduce = useReducedMotion();
   const rise = (delay = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 28 },
@@ -22,8 +22,22 @@ export default function LocationCompact({ label, title, text, items = [], mapUrl
           <h2 id="loc-compact-title" className="loc-compact-title">
             {String(title).split(/(\*[^*]+\*)/).map((part, i) => /^\*.+\*$/.test(part) ? <em className="gold-em" key={i}>{part.replace(/\*/g, "")}</em> : part)}
           </h2>
-          {text && <p className="loc-compact-text">{text}</p>}
         </motion.div>
+        {features.length > 0 && (
+          <div className="loc-feats">
+            {features.map((f, i) => (
+              <motion.div key={f.kicker} className={`loc-feat ${i % 2 ? "loc-feat-r" : ""}`} {...rise(0.1)}>
+                <div className="loc-glass"><img src={f.imageSrc} alt={f.imageAlt || ""} loading="lazy" decoding="async" /></div>
+                <div className="loc-feat-text">
+                  <span className="loc-feat-rule" aria-hidden="true" />
+                  <p className="loc-feat-kicker">{f.kicker}</p>
+                  <p className="loc-feat-body">{f.text}</p>
+                  <p className="loc-feat-by">The Legacey by Ananda Homes</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
         <ol className="loc-compact-list">
           {items.map((it, i) => (
             <motion.li key={it.title} className="loc-compact-item" {...rise(0.1 + i * 0.08)}>

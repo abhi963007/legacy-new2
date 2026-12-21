@@ -94,9 +94,13 @@ export const SERVICES = {
 };
 
 export const LOCATION = {
-  label: `Location`,
-  title: `Everything Within *Reach*`,
+  label: `The Legacey`,
+  title: `Located in the Heart of *Manikonda*`,
   text: `Quick access to Hyderabad's business districts, schools and healthcare.`,
+  features: [
+    { kicker: `A Green-Centric Living`, text: `Landscaped walkways, double-height entrance lobbies and wide open courtyards — meant to breathe, every day.`, imageSrc: `/images/lg-courtyard-1600.webp`, imageAlt: `Central courtyard at The Legacey` },
+    { kicker: `An Iconic Legacy`, text: `Ananda Homes' flagship project — TS RERA registered and planned for lasting value, for generations.`, imageSrc: `/images/lg-terrace-1600.webp`, imageAlt: `Landscaped terraces at The Legacey` },
+  ],
   mapUrl: `https://www.google.com/maps/search/?api=1&query=17.3943112,78.3784479`,
   items: [
     { title: `Outer Ring Road`, description: `Direct access across the city` },
