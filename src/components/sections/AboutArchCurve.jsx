@@ -185,6 +185,18 @@ const AboutArchCurve = ({
     }),
     [videoProgress],
   );
+  // The heart overlaps the bottom of the hero photo. On load it waits just
+  // below the fold so the hero fills the first screen alone, then rises into
+  // place as the visitor scrolls.
+  const [overlap, setOverlap] = useState(0);
+  useEffect(() => {
+    const m = () => setOverlap(window.innerHeight * (window.innerWidth <= 700 ? 0.26 : 0.42));
+    m();
+    window.addEventListener(`resize`, m);
+    return () => window.removeEventListener(`resize`, m);
+  }, []);
+  const { scrollY: pageY } = useScroll();
+  const heartRise = useTransform(pageY, [0, Math.max(1, overlap)], [overlap, 0]);
   const arcPathId = useId().replace(/:/g, ``);
   const count = videoSrc ? 0 : items.length;
   const [slide, setSlide] = useState(0);
@@ -206,7 +218,7 @@ const AboutArchCurve = ({
         className,
       )}
     >
-      <div className="about-heart-back">
+      <motion.div className="about-heart-back" style={{ y: heartRise }}>
       <div className="about-heart">
         <svg
           viewBox="0 0 1000 900"
@@ -389,7 +401,7 @@ const AboutArchCurve = ({
         )}
         </div>
       </div>
-      </div>
+      </motion.div>
       <div className="about-below">
         <div className="mx-auto flex w-[var(--container)] flex-col items-center">
         {description && (
