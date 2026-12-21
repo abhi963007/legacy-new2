@@ -15,7 +15,7 @@ export const HERO = {
 };
 
 export const ABOUT = {
-  title: `About The Legacey`,
+  title: `Heart of Manikonda`,
   label: `About the project`,
   placeTitle: `Manikonda's Biggest *Gated* Community`,
   description: `Ananda Homes' crowning jewel — planned for timeless living, generous open space and lasting value.`,
