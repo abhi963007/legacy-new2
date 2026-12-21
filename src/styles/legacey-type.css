@@ -106,3 +106,30 @@ h1, h2, h3, h4, [class*="font-heading"], .about-stats-num, .rs-card-title, .rs-f
 .hero-splash [class*="font-heading"], .hero-splash [class*="font-heading"] * { text-transform: uppercase !important; letter-spacing: 0.02em; }
 /* Hero title letters rise from below a tight mask; extra room here would let them peek early. */
 #hero .overflow-hidden { overflow: hidden !important; clip-path: none !important; }
+
+/* ---- Readable tagline + labels (client feedback): no cursive anywhere ---- */
+:root { --font-script: "Manrope Variable", "Manrope", "Helvetica Neue", Arial, sans-serif; }
+[class*="font-script"], .ph-script, .fb-tag, .sf-tag, .about-stat-script {
+  font-family: var(--font-script) !important;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-style: normal;
+}
+/* by Ananda Homes in the hero: straight, sized for a sans */
+#hero p[class*="font-script"] { rotate: 0deg !important; transform: none !important; font-size: clamp(1rem, 4.6vw, 1.5rem); letter-spacing: 0.14em; margin-top: 0.9em; }
+@media (min-width: 1024px) { #hero p[class*="font-script"] { font-size: clamp(1.1rem, 1.9vw, 1.8rem); } }
+.hero-splash p[class*="font-script"] { font-size: clamp(0.8rem, 1.5vw, 1.15rem) !important; }
+.fb-tag { font-size: clamp(0.9rem, 0.8rem + 0.5vw, 1.1rem); }
+.sf-tag { font-size: clamp(0.9rem, 0.7rem + 0.9vw, 1.4rem); margin-top: 0.8rem; }
+.ph-script { font-size: 0.34em; letter-spacing: 0.16em; }
+
+/* MANIKONDA / HYDERABAD: bigger, clean sans caps (hero + intro) */
+#hero .hero-side p, .hero-splash div[class*="tracking-[0.6em]"] {
+  font-family: var(--font-body) !important;
+  text-transform: uppercase !important;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+#hero .hero-side p { font-size: clamp(0.8rem, 3.2vw, 1rem); }
+@media (min-width: 1024px) { #hero .hero-side p { font-size: clamp(1.1rem, 1.7vw, 1.6rem); } }
+.hero-splash div[class*="tracking-[0.6em]"] { font-size: clamp(0.8rem, 1.2vw, 1.1rem); letter-spacing: 0.3em; }

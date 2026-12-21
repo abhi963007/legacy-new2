@@ -257,18 +257,13 @@ const AboutArchCurve = ({
             aria-hidden="true"
             className="h-8 w-8 text-current lg:h-10 lg:w-10"
           >
-            {[0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5].map((e) => (
-              <line
-                x1="20"
-                y1="4"
-                x2="20"
-                y2="36"
-                stroke="currentColor"
-                strokeWidth="1"
-                transform={`rotate(${e} 20 20)`}
-                key={e}
-              />
-            ))}
+            <path
+              d="M20 34.5C8 25.5 3.5 18.5 3.5 12.6 3.5 8 7 4.8 11.3 4.8c3.4 0 6.4 1.9 8.7 5.2 2.3-3.3 5.3-5.2 8.7-5.2 4.3 0 7.8 3.2 7.8 7.8 0 5.9-4.5 12.9-16.5 21.9Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              strokeLinejoin="round"
+            />
           </svg>
           <div className="h-12 w-px">
             <DrawOnScroll
