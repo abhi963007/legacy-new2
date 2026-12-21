@@ -399,3 +399,13 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .chc-cta:hover { background: #e8c56d; color: #3d0a0f; }
 @media (hover: none) { .chc-details { max-height: 12rem; opacity: 1; transform: none; margin-top: 1.2rem; } }
 @media (max-width: 760px) { .chc-grid { grid-template-columns: 1fr; } .chc-media { aspect-ratio: 4 / 3.4; } }
+
+/* Hero (desktop): LEGACEY spans the two inner towers (L over the left one, Y over the right one)
+   and its letters sit right on their roofs. Sizes follow the photo width so they stay aligned. */
+@media (min-width: 900px) {
+  .hl { --hl-pad: max(5rem, 9vh); --hl-the: min(7.2vw, 11vh); --hl-w: min(13.6vw, 31vh); }
+  .hl-inner { padding-top: var(--hl-pad); }
+  .hl-the { font-size: var(--hl-the); }
+  .hl-word { font-size: var(--hl-w); }
+  .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.8 - 25.7vw), calc(100vh - 66.7vw)); }
+}
