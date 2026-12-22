@@ -467,7 +467,7 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .hl-inner { padding-top: var(--hl-pad); }
   .hl-the { font-size: var(--hl-the); }
   .hl-word { font-size: var(--hl-w); }
-  .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.63 - 25.7vw), calc(100vh - 66.7vw)); }
+  .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.688 - 25.7vw), calc(100vh - 66.7vw)); }
 }
 
 /* Gallery: new clean clubhouse render (open sky on the left) — no extra zoom/offset needed */
@@ -603,7 +603,7 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 }
 /* sink LEGACEY into the towers (mask cut-out hides its feet) on phone + tablet portrait */
 @media (max-width: 640px) { .hl-inner { padding-top: max(6rem, calc(var(--hl-roof) - 26vw + 1.2vw + 5.2vw)); } }
-@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) { .hl-inner { padding-top: max(7rem, calc(var(--hl-roof) - 19.3vw + 1vw + 4.6vw)); } }
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) { .hl-inner { padding-top: max(7rem, calc(var(--hl-roof) - 19.3vw + 1vw - .6vw)); } }
 /* phone: photo is cropped by cover (narrow), so roofs sit higher than the formula assumed -> lift photo, keep text */
 @media (max-width: 640px) {
   .hl-bg > img, .hl-bg > video { height: 100svh; }
