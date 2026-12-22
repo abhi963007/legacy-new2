@@ -486,3 +486,49 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 @media (min-width: 900px) { .hl-word { background-image: linear-gradient(180deg, #fbf5e8 0%, #f3ead8 70%, #e6dac0 100%) !important; filter: drop-shadow(0 0 28px rgba(160,200,255,.22)); } }
 /* Letters sink into the towers' haze at their feet (reads as "behind") without losing their bottom bars */
 @media (min-width: 900px) { .hl-word { background-image: linear-gradient(180deg, #fbf5e8 0%, #f1e8d4 55%, #a9b9d4 100%) !important; } }
+
+/* ===== Glossy rose-copper glass frame (design reference: thick bevelled rim, warm glow, hot spot top-left) ===== */
+.loc-glass, .mv-flip {
+  --fr: 0.95rem; --fr-r: 2.5rem; --fr-in: 1.65rem;
+  position: relative; padding: var(--fr) !important; border-radius: var(--fr-r) !important; overflow: visible !important;
+  background:
+    radial-gradient(70% 90% at 6% 4%, rgba(255,248,238,.98) 0%, rgba(255,214,178,.8) 16%, rgba(255,190,150,0) 46%),
+    radial-gradient(60% 80% at 100% 100%, rgba(255,200,165,.55) 0%, rgba(255,190,150,0) 55%),
+    linear-gradient(150deg, #efb59c 0%, #c97d69 24%, #9a4036 52%, #84302a 70%, #b9604f 88%, #e2a58c 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,226,205,.6),
+    0 0 46px 8px rgba(255,160,120,.30),
+    -14px -10px 50px rgba(255,205,165,.30),
+    0 28px 56px rgba(0,0,0,.5),
+    inset 0 3px 4px rgba(255,255,255,.85),
+    inset 3px 0 5px rgba(255,235,220,.45),
+    inset 0 -4px 8px rgba(70,14,10,.6),
+    inset -3px 0 6px rgba(90,20,14,.4) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  transition: transform .6s cubic-bezier(.25,1,.5,1), box-shadow .6s, filter .6s;
+}
+/* inner bevel: dark ring + soft vignette just inside the picture, like the reference */
+.loc-glass::before, .mv-flip::before { content: ""; position: absolute; inset: var(--fr); border-radius: var(--fr-in); pointer-events: none; z-index: 5;
+  box-shadow: inset 0 0 0 2px rgba(60,12,9,.55), inset 0 0 0 3px rgba(255,214,190,.35), inset 0 0 34px rgba(30,6,5,.38); }
+/* soft sheen across the glass rim */
+.loc-glass::after, .mv-flip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 6; opacity: .55 !important;
+  background: linear-gradient(118deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,.07) 30%, rgba(255,255,255,0) 52%, rgba(255,235,220,.16) 100%) !important; }
+.loc-glass img { border-radius: var(--fr-in) !important; box-shadow: none !important; }
+.mv-flip .mv-face { border-radius: var(--fr-in) !important; }
+.loc-feat:hover .loc-glass, .mv-flip:hover {
+  transform: translateY(-6px) scale(1.015);
+  filter: brightness(1.07) saturate(1.1);
+  background:
+    radial-gradient(70% 90% at 6% 4%, rgba(255,250,242,1) 0%, rgba(255,222,190,.88) 18%, rgba(255,190,150,0) 50%),
+    radial-gradient(60% 80% at 100% 100%, rgba(255,210,175,.7) 0%, rgba(255,190,150,0) 58%),
+    linear-gradient(150deg, #f5c2aa 0%, #d38b76 24%, #a84a3e 52%, #8e362e 70%, #c26a58 88%, #ecb59c 100%) !important;
+  box-shadow:
+    0 0 0 1px rgba(255,232,215,.8),
+    0 0 70px 14px rgba(255,170,130,.42),
+    -16px -12px 60px rgba(255,210,170,.4),
+    0 34px 64px rgba(0,0,0,.55),
+    inset 0 3px 5px rgba(255,255,255,.95),
+    inset 3px 0 6px rgba(255,240,225,.55),
+    inset 0 -4px 8px rgba(70,14,10,.55),
+    inset -3px 0 6px rgba(90,20,14,.35) !important; }
+@media (max-width: 760px) { .loc-glass, .mv-flip { --fr: .6rem; --fr-r: 1.9rem; --fr-in: 1.3rem; } }
