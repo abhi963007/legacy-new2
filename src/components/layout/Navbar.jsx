@@ -56,7 +56,7 @@ const Navbar = ({
           duration: 0.8,
           delay,
         }}
-        className="ab-nav pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+        className="ab-nav ab-nav-solid pointer-events-none fixed inset-0 z-50"
       >
         <div
           data-top={pillNav && atTop && navItems.length > 0 ? "true" : undefined}
@@ -87,6 +87,26 @@ const Navbar = ({
             </button>
           )}
         </div>
+      </motion.nav>
+      {/* scroll progress keeps the difference blend; the buttons above stay solid */}
+      <motion.div
+        aria-hidden="true"
+        initial={
+          reduceMotion || !delay
+            ? false
+            : {
+                opacity: 0,
+              }
+        }
+        animate={{
+          opacity: 1,
+        }}
+        transition={{
+          duration: 0.8,
+          delay,
+        }}
+        className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
+      >
         <div className="absolute left-[calc(var(--gutter)+2.25rem)] top-1/2 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-[0.75rem] lg:flex">
           <div className="relative h-[8rem] w-px bg-current/25">
             <motion.div
@@ -103,7 +123,7 @@ const Navbar = ({
             {progressLabel}
           </motion.p>
         </div>
-      </motion.nav>
+      </motion.div>
       {pillNav && navItems.length > 0 && <PillNav items={navItems} hidden={!atTop || open} delay={delay} reduceMotion={reduceMotion} />}
       <AnimatePresence>
         {open && (

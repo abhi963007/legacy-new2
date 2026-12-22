@@ -642,3 +642,7 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .lgf-lock { width: 170%; left: -35%; top: 36%; }
   .lgf-bar { top: 87.5%; font-size: 10px; }
 }
+
+/* Header buttons: solid white with black text so they read over any photo (client request) */
+.ab-nav-solid .ab-cta, .ab-nav-solid .ab-nav-actions > button { background: #fff; color: #0d0c0a; border-color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
+.ab-nav-solid .ab-cta:hover { opacity: 1; background: #f3ead8; border-color: #f3ead8; }
