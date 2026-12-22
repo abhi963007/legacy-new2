@@ -23,9 +23,28 @@ export default function HeroLegacey({ labelLeft, labelRight, imageSrc, imageAlt 
         ) : (
           <motion.img src={imageSrc} alt={imageAlt} initial={reduce ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }} fetchPriority="high" />
         )}
+        {!isVideo(imageSrc) && (
+          <motion.img className="hl-fg" src={imageSrc} alt="" aria-hidden="true" initial={reduce ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }} />
+        )}
         <div className="hl-shade" />
       </div>
-      <div className="hl-inner">
+      <div className="hl-inner hl-inner-down">
+        <motion.div className="hl-top" {...rise(0.15)}>
+          <span className="hl-side">{labelLeft}</span>
+          <span className="hl-rule" />
+          <span className="hl-the">The</span>
+          <span className="hl-rule" />
+          <span className="hl-side">{labelRight}</span>
+        </motion.div>
+        <motion.h1 className="hl-word" {...rise(0.4, 40)}>Legacey</motion.h1>
+        <motion.p className="hl-by" {...rise(0.8, 16)}>{script}</motion.p>
+        <motion.p className="hl-tag" {...rise(1, 12)}>
+          {tagline.map((t, i) => (<span key={t}>{i > 0 && <i aria-hidden="true">|</i>}{t}</span>))}
+        </motion.p>
+      </div>
+      {/* Same lock-up again, above the towers: only "by Ananda Homes" + tagline show here, so the
+          big LEGACEY word can sit behind the buildings while the small lines stay readable. */}
+      <div className="hl-inner hl-inner-up" aria-hidden="true">
         <motion.div className="hl-top" {...rise(0.15)}>
           <span className="hl-side">{labelLeft}</span>
           <span className="hl-rule" />

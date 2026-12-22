@@ -467,10 +467,18 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .hl-inner { padding-top: var(--hl-pad); }
   .hl-the { font-size: var(--hl-the); }
   .hl-word { font-size: var(--hl-w); }
-  .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.8 - 25.7vw), calc(100vh - 66.7vw)); }
+  .hl-bg > img, .hl-bg > video { top: max(calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.69 - 25.7vw), calc(100vh - 66.7vw)); }
 }
 
 /* Gallery: new clean clubhouse render (open sky on the left) — no extra zoom/offset needed */
 #gallery .gw-img { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 30% 85%; }
 @media (max-width: 700px) { #gallery .gw-img { object-position: 36% 100%; } }
 @media (min-width: 701px) { #gallery .gw-word-wrap { padding-top: clamp(6.5rem, 13svh, 9rem) !important; } }
+
+/* Hero depth: the big LEGACEY word sits BEHIND the towers. A second copy of the photo, cut out
+   with an alpha mask of the buildings (sky removed), is stacked above the text. */
+.hl-bg > img.hl-fg { z-index: 3; pointer-events: none; -webkit-mask-image: url("/images/lg-towers-mask.png"); mask-image: url("/images/lg-towers-mask.png"); -webkit-mask-size: cover; mask-size: cover; -webkit-mask-position: center bottom; mask-position: center bottom; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.hl-shade { z-index: 4; background: linear-gradient(180deg, rgba(8,20,48,0) 0%, rgba(8,20,48,0) 62%, rgba(74,13,18,.55) 82%, #4a0d12 100%) !important; }
+.hl-inner-up { position: absolute; inset: 0 0 auto 0; z-index: 5; pointer-events: none; }
+.hl-inner-up .hl-top, .hl-inner-up .hl-word { visibility: hidden; }
+.hl-inner-down .hl-by, .hl-inner-down .hl-tag { visibility: hidden; }
