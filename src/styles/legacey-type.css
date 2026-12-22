@@ -532,3 +532,14 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
     inset 0 -4px 8px rgba(70,14,10,.55),
     inset -3px 0 6px rgba(90,20,14,.35) !important; }
 @media (max-width: 760px) { .loc-glass, .mv-flip { --fr: .6rem; --fr-r: 1.9rem; --fr-in: 1.3rem; } }
+
+/* Reach list: the item that matches the picture in the arch is highlighted; hover an item to see its picture */
+.reach-list li { cursor: default; transition: color .5s, opacity .5s; opacity: .55; }
+.reach-list li.is-active { opacity: 1; }
+.reach-sec .reach-list li.is-active { color: #4a0d12; }
+.reach-list li .reach-icon { transition: color .5s, transform .5s; }
+.reach-list li.is-active .reach-icon { color: #9a7421; transform: translateY(-2px) scale(1.12); }
+.reach-sec .reach-list li.is-active span { text-shadow: 0 0 0 #4a0d12; }
+.reach-sec .reach-list li.is-active span::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: #9a7421; }
+.reach-sec .reach-list li span::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: transparent; transition: background .5s; }
+.reach-sec .reach-list li.is-active span::after { background: #9a7421; }

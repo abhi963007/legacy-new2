@@ -9,6 +9,14 @@ const EASE = [0.25, 1, 0.5, 1];
  */
 export default function LocationCompact({ label, title, text, features = [], reach, mapUrl }) {
   const reduce = useReducedMotion();
+  const [reachIdx, setReachIdx] = useState(0);
+  const [reachHold, setReachHold] = useState(false);
+  const reachImages = (reach && (reach.images || [reach.imageSrc])) || [];
+  useEffect(() => {
+    if (reduce || reachHold || reachImages.length < 2) return;
+    const id = setInterval(() => setReachIdx((n) => (n + 1) % reachImages.length), 3800);
+    return () => clearInterval(id);
+  }, [reduce, reachHold, reachImages.length]);
   const rise = (delay = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 28 },
     whileInView: { opacity: 1, y: 0 },
@@ -53,8 +61,9 @@ export default function LocationCompact({ label, title, text, features = [], rea
               </h3>
               <p className="reach-sub">{reach.text}</p>
               <ul className="reach-list">
-                {reach.items.map((it) => (
-                  <li key={it.title}>
+                {reach.items.map((it, n) => (
+                  <li key={it.title} className={reachIdx === n ? "is-active" : undefined}
+                    onMouseEnter={() => { setReachHold(true); setReachIdx(n); }} onMouseLeave={() => setReachHold(false)}>
                     <ReachIcon name={it.icon} />
                     <span>{it.title}</span>
                   </li>
@@ -67,7 +76,7 @@ export default function LocationCompact({ label, title, text, features = [], rea
               )}
             </motion.div>
             <motion.div className="reach-arch" {...rise(0.15)}>
-              <ArchSlides images={reach.images || [reach.imageSrc]} />
+              <ArchSlides images={reachImages} index={reachIdx} />
             </motion.div>
           </div>
         )}
@@ -77,19 +86,12 @@ export default function LocationCompact({ label, title, text, features = [], rea
   );
 }
 
-function ArchSlides({ images }) {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce || images.length < 2) return;
-    const id = setInterval(() => setI((n) => (n + 1) % images.length), 3800);
-    return () => clearInterval(id);
-  }, [reduce, images.length]);
+function ArchSlides({ images, index }) {
   return (
     <AnimatePresence initial={false}>
       <motion.img
-        key={images[i]}
-        src={images[i]}
+        key={images[index]}
+        src={images[index]}
         alt=""
         decoding="async"
         initial={{ opacity: 0, scale: 1.08 }}

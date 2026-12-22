@@ -107,7 +107,7 @@ export const LOCATION = {
     title: `Everything Within *Reach*`,
     text: `More than a home. A connected life in Manikonda.`,
     imageSrc: `/images/lg-reach-arch.webp`,
-    images: [`/images/lg-reach-arch.webp`, `/images/lg-courtyard-800.webp`, `/images/lg-terrace-800.webp`, `/images/lg-pool-800.webp`, `/images/lg-spa-800.webp`],
+    images: [`/images/lg-reach-it.webp`, `/images/lg-reach-school.webp`, `/images/lg-reach-health.webp`, `/images/lg-reach-mall.webp`, `/images/lg-reach-home.webp`],
     items: [
       { icon: `car`, title: `Easy Access to IT Hubs` },
       { icon: `cap`, title: `Top Schools & Universities` },
