@@ -543,3 +543,37 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .reach-sec .reach-list li.is-active span::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: #9a7421; }
 .reach-sec .reach-list li span::after { content: ""; display: block; width: 1.6rem; height: 2px; margin-top: .5rem; background: transparent; transition: background .5s; }
 .reach-sec .reach-list li.is-active span::after { background: #9a7421; }
+
+/* =====================================================================
+   RESPONSIVE PASS — scoped per device so desktop (≥1024 landscape) is untouched
+   mobile: ≤640 · tablet portrait: 641–1100 & portrait
+   ===================================================================== */
+
+/* ---------- Mobile hero: lock-up fills the sky, towers rise to meet it ---------- */
+@media (max-width: 640px) {
+  .hl-inner { padding-top: max(6.2rem, 15svh); }
+  .hl-the { font-size: 16vw; }
+  .hl-word { font-size: 18.5vw; }
+  .hl-by { margin-top: 1.4svh; font-size: 4.4vw; }
+  .hl-bg > img, .hl-bg > video { height: 76%; }
+}
+
+/* ---------- Tablet portrait (iPad / iPad Air / iPad Pro): hero ---------- */
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
+  .hl-inner { padding-top: max(7rem, 13svh); }
+  .hl-the { font-size: 9vw; }
+  .hl-word { font-size: 17.5vw; }
+  .hl-by { margin-top: 1.6svh; font-size: 2.6vw; }
+  .hl-tag { margin-top: 1.2svh; font-size: max(.72rem, 1.5vw); }
+  .hl-side { font-size: 1.5vw; }
+  .hl-bg > img, .hl-bg > video { top: auto; bottom: 0; height: 72svh; aspect-ratio: auto; object-fit: cover; object-position: center bottom; }
+  .hl-bg > img.hl-fg { -webkit-mask-size: cover; mask-size: cover; }
+}
+
+/* ---------- Tablet portrait: gallery title bigger, building centred ---------- */
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
+  #gallery .gw-img { object-position: 47% 100%; }
+  .gw-word { font-size: clamp(3rem, 8.6vw, 6.4rem) !important; }
+  .gw-sub { font-size: clamp(.8rem, 1.7vw, 1.1rem); max-width: 28rem; }
+  #gallery .gw-word-wrap { padding-top: clamp(6.5rem, 11svh, 9rem) !important; padding-left: clamp(2rem, 7vw, 5rem) !important; }
+}
