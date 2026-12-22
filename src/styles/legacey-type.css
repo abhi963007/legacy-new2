@@ -232,7 +232,7 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 @media (max-width: 700px) { .about-heart-ctrl { display: none; } }
 
 /* Location: glass-framed zigzag features on an arch-pattern maroon (design reference) */
-.loc-compact { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27140%27%20height%3D%27200%27%20viewBox%3D%270%200%20140%20200%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8c56d%27%20stroke-opacity%3D%27.12%27%20stroke-width%3D%271%27%3E%3Cpath%20d%3D%27M0%20200V70a70%2070%200%200%201%20140%200v130%27/%3E%3Cpath%20d%3D%27M0%2070V0M140%2070V0M70%200v0%27/%3E%3C/g%3E%3C/svg%3E"); background-size: 140px 200px; padding-top: clamp(3.5rem, 6vw, 5rem); }
+.loc-compact { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27140%27%20height%3D%27200%27%20viewBox%3D%270%200%20140%20200%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e8c56d%27%20stroke-opacity%3D%27.3%27%20stroke-width%3D%271%27%3E%3Cpath%20d%3D%27M0%20200V70a70%2070%200%200%201%20140%200v130%27/%3E%3Cpath%20d%3D%27M0%2070V0M140%2070V0M70%200v0%27/%3E%3C/g%3E%3C/svg%3E"); background-size: 140px 200px; padding-top: clamp(3.5rem, 6vw, 5rem); }
 .loc-compact-head { max-width: none; text-align: center; }
 .loc-compact-label { font-weight: 700; letter-spacing: 0.3em; color: #f6eee1; font-size: 0.72rem; }
 .loc-compact-title { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem); }
