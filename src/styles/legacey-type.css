@@ -577,3 +577,37 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
   .gw-sub { font-size: clamp(.8rem, 1.7vw, 1.1rem); max-width: 28rem; }
   #gallery .gw-word-wrap { padding-top: clamp(6.5rem, 11svh, 9rem) !important; padding-left: clamp(2rem, 7vw, 5rem) !important; }
 }
+
+/* ---------- LEGACEY behind the towers on mobile + tablet portrait (same idea as desktop) ----------
+   roof line (inner towers) = 100svh - H*(1-0.394); the word sits so its feet tuck behind the roofs */
+@media (max-width: 640px) {
+  .hl { --hl-img-h: 88svh; --hl-roof: calc(100svh - var(--hl-img-h) * 0.606); }
+  .hl-bg > img, .hl-bg > video { height: var(--hl-img-h); }
+  .hl-inner { padding-top: max(6rem, calc(var(--hl-roof) - 26vw + 1.2vw)); }
+  .hl-by { text-shadow: 0 1px 14px rgba(8,20,48,.7); }
+  .hl-tag { text-shadow: 0 1px 12px rgba(8,20,48,.7); }
+}
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) {
+  .hl { --hl-img-h: 88svh; --hl-roof: calc(100svh - var(--hl-img-h) * 0.606); }
+  .hl-bg > img, .hl-bg > video { height: var(--hl-img-h); }
+  .hl-inner { padding-top: max(7rem, calc(var(--hl-roof) - 19.3vw + 1vw)); }
+  .hl-by, .hl-tag { text-shadow: 0 1px 14px rgba(8,20,48,.7); }
+}
+/* mobile: country labels sit high under the logo, the lock-up lower where the towers meet it */
+@media (max-width: 640px) {
+  .hl-top { position: static; }
+  .hl-side { position: absolute; top: max(6.4rem, 12svh); font-size: 3vw; letter-spacing: .26em; }
+  .hl-side:first-child { left: 1.5rem; }
+  .hl-side:last-child { right: 1.5rem; }
+  .hl-top .hl-the { order: 3; flex-basis: 100%; }
+}
+/* sink LEGACEY into the towers (mask cut-out hides its feet) on phone + tablet portrait */
+@media (max-width: 640px) { .hl-inner { padding-top: max(6rem, calc(var(--hl-roof) - 26vw + 1.2vw + 5.2vw)); } }
+@media (min-width: 641px) and (max-width: 1100px) and (orientation: portrait) { .hl-inner { padding-top: max(7rem, calc(var(--hl-roof) - 19.3vw + 1vw + 4.6vw)); } }
+/* phone: photo is cropped by cover (narrow), so roofs sit higher than the formula assumed -> lift photo, keep text */
+@media (max-width: 640px) {
+  .hl-bg > img, .hl-bg > video { height: 100svh; }
+  .hl { --hl-roof: calc(100svh - 100svh * 0.606); }
+  .hl-inner { padding-top: max(6rem, calc(var(--hl-roof) - 26vw + 1.2vw + 5.2vw - 6svh)); }
+}
+@media (max-width: 640px) { .hl-inner { padding-top: max(6rem, calc(var(--hl-roof) - 26vw + 1.2vw + 5.2vw - 1svh)); } }
