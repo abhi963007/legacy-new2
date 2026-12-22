@@ -646,3 +646,13 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 /* Header buttons: solid white with black text so they read over any photo (client request) */
 .ab-nav-solid .ab-cta, .ab-nav-solid .ab-nav-actions > button { background: #fff; color: #0d0c0a; border-color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
 .ab-nav-solid .ab-cta:hover { opacity: 1; background: #f3ead8; border-color: #f3ead8; }
+
+/* Client: no red gradient over the elevation — show the render clean, right to the bottom */
+.hl-shade { display: none; }
+/* Client: the whole elevation stays visible and clean — no maroon fog, and the About section starts after it */
+.about-heart-back { margin-top: 0 !important; padding-top: 4vh !important; background: #4a0d12 !important; }
+.about-heart-back::before { display: none; }
+@media (min-width: 900px) {
+  /* hero is as tall as the photo, so the clubhouse and gate come into view on scroll */
+  .hl { min-height: max(100svh, calc(var(--hl-pad) + var(--hl-the) * 0.86 + var(--hl-w) * 0.688 - 25.7vw + 66.667vw)); }
+}

@@ -6,7 +6,7 @@ export const HERO = {
   labelLeft: `Manikonda`,
   labelRight: `Hyderabad`,
   marquee: [`2 BHK`, `2.5 BHK`, `3 BHK`],
-  imageSrc: `/images/lg-towers-1600.webp`,
+  imageSrc: `/images/lg-towers-hd.webp`,
   imageAlt: `The Legacey: all 12 G+22 towers and the clubhouse in full view`,
   cta: {
     text: `Enquire now`,
