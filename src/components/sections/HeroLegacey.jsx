@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 const EASE = [0.25, 1, 0.5, 1];
 const isVideo = (s) => /\.(mp4|webm|mov)(\?|$)/i.test(s || "");
@@ -10,6 +10,9 @@ const isVideo = (s) => /\.(mp4|webm|mov)(\?|$)/i.test(s || "");
  */
 export default function HeroLegacey({ labelLeft, labelRight, imageSrc, imageAlt = "", script, tagline = ["Live", "Learn", "Grow"] }) {
   const reduce = useReducedMotion();
+  // Soft fade into the next section: invisible on load, eases in as the visitor scrolls down.
+  const { scrollY } = useScroll();
+  const fade = useTransform(scrollY, (y) => Math.min(1, y / (window.innerHeight * 0.4)));
   const rise = (delay = 0, y = 28) => ({
     initial: reduce ? false : { opacity: 0, y },
     animate: { opacity: 1, y: 0 },
@@ -27,6 +30,7 @@ export default function HeroLegacey({ labelLeft, labelRight, imageSrc, imageAlt 
           <motion.img className="hl-fg" src={imageSrc} alt="" aria-hidden="true" initial={reduce ? false : { scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }} />
         )}
         <div className="hl-shade" />
+        <motion.div className="hl-fade" style={{ opacity: fade }} />
       </div>
       <div className="hl-inner hl-inner-down">
         <motion.div className="hl-top" {...rise(0.15)}>

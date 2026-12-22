@@ -670,3 +670,6 @@ p[class*="font-script"]:not(#hero p) { rotate: 0deg !important; transform: none 
 .mv-row .mv-quote { margin: 1.1rem 0 1.2rem; font-family: var(--font-heading); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.4rem); line-height: 1.22; }
 .mv-row .mv-role { margin: 0; font-family: var(--font-label); font-size: clamp(.68rem, .6rem + .2vw, .82rem); font-weight: 700; letter-spacing: .14em; opacity: .8; }
 @media (max-width: 760px) { .mv-row { flex-direction: column !important; align-items: stretch; } .mv-row > .mv-media { flex-basis: auto; } }
+/* light maroon fade at the very foot of the hero, shown only while scrolling down */
+.hl-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 13vh; z-index: 4; pointer-events: none;
+  background: linear-gradient(180deg, rgba(74,13,18,0) 0%, rgba(74,13,18,.14) 40%, rgba(74,13,18,.5) 74%, #4a0d12 100%); }
